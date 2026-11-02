@@ -11,6 +11,8 @@ canonicalUrl: "https://hahatay.network/en/travel_blog/2025/day11/"
 canonicalSiteName: "hahatay.network"
 series: ["Senegal Travel Blog 2025"]
 series_order: 13
+place: "Saint-Louis"
+coords: "16.03°N 16.49°W"
 ---
 
 Today, Wednesday, started with a shared breakfast under the typical heat of Senegal, but the team kept their spirits high and motivation strong to continue with the technical progress of the project.

@@ -12,6 +12,9 @@ originalSiteName: "aucoop.upc.edu"
 translatedFrom: "Catalan"
 series: ["Namibia Travel Blog 2026"]
 series_order: 1
+place: "Barcelona"
+country: "ES"
+coords: "41.39°N 2.17°E"
 ---
 
 Our adventure began on 20 March 2026. After months of preparation, the day had finally come. The afternoon before, we were in the AUCOOP office packing our suitcases. Anyone who saw us would not have thought we were going to Namibia, but rather moving house with a load of equipment. Across three suitcases, wrapped in bubble wrap, we packed 12 laptops, 11 routers, 4 Proxmox servers, 2 switches, cables, chargers… We also brought a crimping tool, among other tools for laying cable, and network monitoring devices. Are we really going to Namibia?

@@ -11,6 +11,8 @@ canonicalUrl: "https://hahatay.network/en/travel_blog/2025/day14/"
 canonicalSiteName: "hahatay.network"
 series: ["Senegal Travel Blog 2025"]
 series_order: 16
+place: "Dakar"
+coords: "14.72°N 17.47°W"
 ---
 
 We woke up very early. Assane Bodge picked us up in Hahatay at 6:00 AM to take us to Saint-Louis, where we would catch the Dem Dikk bus to Dakar. Assane, with a punctuality not particularly common among Senegalese people, arrived right on time.

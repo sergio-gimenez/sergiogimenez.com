@@ -11,6 +11,8 @@ canonicalUrl: "https://hahatay.network/en/travel_blog/2025/day15/"
 canonicalSiteName: "hahatay.network"
 series: ["Senegal Travel Blog 2025"]
 series_order: 17
+place: "Dakar"
+coords: "14.72°N 17.47°W"
 ---
 
 This morning, we woke up without any rush, as last night's party went on longer than expected. We took a stroll around the neighborhood with the intention of eating at the same place as yesterday, but since it was Sunday, the women had closed the stall.

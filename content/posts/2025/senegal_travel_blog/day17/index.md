@@ -11,6 +11,8 @@ canonicalUrl: "https://hahatay.network/en/travel_blog/2025/day17/"
 canonicalSiteName: "hahatay.network"
 series: ["Senegal Travel Blog 2025"]
 series_order: 19
+place: "Saint-Louis"
+coords: "16.03°N 16.49°W"
 ---
 
 Tuesday started with a long list of tasks, as we wanted to finish everything we had pending before leaving. After breakfast, we divided into groups and got to work.
