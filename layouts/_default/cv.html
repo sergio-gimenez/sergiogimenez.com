@@ -28,4 +28,12 @@
     {{- end }}
   </div>
 </article>
+{{/* Saved PDFs take the document title as file name: use Name_CV while printing. */}}
+<script>
+  (function () {
+    var title = document.title;
+    addEventListener("beforeprint", function () { document.title = "Sergio_Gimenez_CV"; });
+    addEventListener("afterprint", function () { document.title = title; });
+  })();
+</script>
 {{ end }}

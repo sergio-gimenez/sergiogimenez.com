@@ -42,15 +42,29 @@
     text-decoration: underline;
 }
 
+/* The CV keeps the Gergely Orosz résumé format: one narrow column, plain sans type, no bullet
+   markers, read as a white sheet on the page. Brand colour only on links. */
 .cv-shell {
-    max-width: 1040px;
+    max-width: 48rem;
     margin: 0 auto;
-    padding: 1.25rem 1rem 4rem;
+    padding: 2rem 1rem 4rem;
 }
 
 .cv-page {
     --cv-text: var(--ink);
-    max-width: 960px;
+    background: var(--surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.cv-page :is(h1, h2, h3, h4) {
+    font-family: var(--sans);
+    letter-spacing: normal;
+}
+
+.cv-job ul {
+    list-style: disc;
 }
 
 [data-theme="dark"] .cv-page {
@@ -59,6 +73,11 @@
 
 .cv-page a {
     color: inherit;
+    text-decoration: none;
+}
+
+.cv-page a:hover,
+.cv-page a:focus-visible {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.14em;
@@ -174,6 +193,7 @@
 .cv-section > h3,
 .cv-job h3 {
     margin: 0;
+    font-weight: 500;
     font-size: 0.98rem;
     line-height: 1.35;
 }
@@ -278,10 +298,9 @@
         padding: 0 !important;
     }
 
-    #the-top,
-    .main-menu,
-    #site-footer,
-    #search-wrapper {
+    .site-header,
+    .site-footer,
+    .skip {
         display: none !important;
     }
 
@@ -294,6 +313,9 @@
     .cv-page {
         max-width: none;
         width: 100%;
+        background: none;
+        border: 0;
+        padding: 0;
     }
 
     .cv-actions {

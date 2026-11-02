@@ -29,48 +29,46 @@ layoutBackgroundHeaderSpace: false
 
 ## Profile
 
-R&D software engineer and PhD candidate with 5+ years building software, automation, and testbeds for programmable networks and telecom platforms. 
-
-Very happy living in the intersection between software engineering, networks, sysadmin, cloud and academia meet.
+R&D software engineer and PhD candidate with 6+ years building software, automation, and testbeds for programmable networks and telecom platforms. Happiest where software engineering, networks and sysadmin meet.
 
 ## Core Skills
 
-Software
-: Language knowledge does not matter that much these days... But I'm knowledgeable at Python, C, Ansible, P4, REST APIs, automation
+Languages
+: Python, C, Go, Julia, P4
 
 Infrastructure
-: Linux, Docker, Kubernetes, QEMU/KVM, CI/CD, deployment automation, monitoring
+: Linux, Proxmox, Docker, Kubernetes, QEMU/KVM, Ansible, CI/CD, monitoring
 
 Networking
 : 5G/6G, TCP/IP, RINA, SDN, OpenWrt, netmap, network virtualization
 
 Research
-: network architecture, simulation, benchmarking, technical writing, publications
+: mobile networks, network architecture, discrete-event simulation, benchmarking
 
 ## Experience
 
-{{< job title="R&D Software Engineer, Network Systems" org="[i2CAT Foundation](https://i2cat.net) · Barcelona, Spain" date="Sep 2020 - Present" >}}
-- Build software, automation, and experimental infrastructure for programmable networks, telecom platforms, and 5G/6G testbeds.
-- Lead the Federation Manager module group within [ETSI Open Operator Platform (OpenOP)](https://oop.etsi.org), a 7-repository open-source platform with 30 listed contributor organizations; top module contributor by public GitStats (53/85 develop-branch commits).
-- Develop GÉANT network automation for virtual topology deployment and Containerlab-as-a-service workflows.
-- Research and implement [6G-RUPA](https://6grupa.com) for PhD work, translating recursive networking ideas into architecture, simulation, and publications on scalable, energy-efficient mobile user planes.
-{{< /job >}}
-
-{{< job title="Lecturer, Network Architecture" org="[Universitat Pompeu Fabra](https://www.upf.edu/) · Barcelona, Spain" date="Apr 2026 - Present" >}}
+{{< job title="Lecturer, Network Architecture" org="[Universitat Pompeu Fabra](https://www.upf.edu/) · Barcelona, Spain" date="Apr 2026 – Present" >}}
 - Teach the second-year "Network Architecture" course in the Bachelor's Degree in Engineering.
 {{< /job >}}
 
-{{< job title="Community Network Technical Lead" org="[Hahatay Network](https://hahatay.network) · Gandiol, Senegal / Remote" date="Sep 2020 - Present" >}}
+{{< job title="R&D Software Engineer, Network Systems" org="[i2CAT Foundation](https://i2cat.net) · Barcelona, Spain" date="Sep 2020 – Present" >}}
+- Build software, automation, and experimental infrastructure for programmable networks, telecom platforms, and 5G/6G testbeds.
+- Lead the Federation Manager module group within [ETSI Open Operator Platform (OpenOP)](https://oop.etsi.org), a 7-repository open-source platform with 30 listed contributor organizations; top module contributor by public GitStats (53/85 develop-branch commits).
+- Develop network automation for GÉANT: virtual topology deployment, with a Containerlab-as-a-service offering in development.
+- Research and implement [6G-RUPA](https://6grupa.com) for PhD work, translating recursive networking ideas into architecture, simulation, and publications on scalable, energy-efficient mobile user planes.
+{{< /job >}}
+
+{{< job title="Community Network Technical Lead" org="[Hahatay Network](https://hahatay.network) · Gandiol, Senegal / Remote" date="Sep 2020 – Present" >}}
 - Lead technical operations for a rural community network serving approximately 50 users per day.
 - Run maintenance and expansion visits to Senegal, mentoring UPC students and volunteer contributors.
 - Deploy and troubleshoot OpenWrt routers, mesh connectivity, firmware, provisioning workflows, OpenWISP, and NetJSON templates.
 {{< /job >}}
 
-{{< job title="Research Engineer" org="Aristotle University of Thessaloniki · Greece" date="Feb 2020 - Jul 2020" >}}
+{{< job title="Research Engineer" org="Aristotle University of Thessaloniki · Greece" date="2020" >}}
 - Designed and implemented a low-cost prototype to evaluate transdermal optical link performance.
 {{< /job >}}
 
-{{< job title="Research Engineer Intern" org="[i2CAT Foundation](https://i2cat.net) · Barcelona, Spain" date="Aug 2019 - Jan 2020" >}}
+{{< job title="Research Engineer Intern" org="[i2CAT Foundation](https://i2cat.net) · Barcelona, Spain" date="2019 – 2020" >}}
 - Built a P4 prototype of RINA data transfer and data transfer control elements.
 {{< /job >}}
 
@@ -78,15 +76,15 @@ Research
 
 ### [LEOPath](https://github.com/Fundacio-i2CAT/LEOPath)
 
-Maintain and lead LEOPath, a Python simulator for LEO satellite routing with 300+ commits, public docs/demo, releases, and a PyPI package.
+Maintain and lead LEOPath, a Python simulator for LEO satellite routing with 300+ commits, public docs/demo, releases, and a PyPI package; it produces the datasets for my LEO routing publications.
 
 ### [PLMN-GraphSim](https://github.com/Fundacio-i2CAT/PLMN-GraphSim)
 
-Develop a Julia discrete-event simulator over network graphs of national-grade mobile operators.
+Develop a Julia discrete-event simulator over network graphs of national-grade mobile operators; it produces the datasets for my mobile user-plane publications.
 
 ### [agent-bridge](https://github.com/sergio-gimenez/agent-bridge)
 
-Build a Go tool to work on projects across several AI coding subscriptions.
+Built, and use daily, a Go tool to work on projects across several AI coding subscriptions.
 
 ### [AUCOOP-Mint](https://github.com/aucoop/AUCOOP-Mint)
 
@@ -103,11 +101,11 @@ Contribute to open-source lifecycle management software for refurbished equipmen
 ## Education
 
 - **PhD, Computer Systems Networking and Telecommunications**
-  Universitat Politècnica de Catalunya · 2024 - 2027 expected · 6G-RUPA, recursive user-plane architecture for 6G networks
+  Universitat Politècnica de Catalunya · 2024 – 2027 expected · 6G-RUPA, recursive user-plane architecture for 6G networks
 - **MSc, Advanced Telecommunication Technologies**
-  Universitat Politècnica de Catalunya · 2020 - 2022
+  Universitat Politècnica de Catalunya · 2020 – 2022
 - **BSc, Computer Systems Networking and Telecommunications**
-  Universitat Politècnica de Catalunya · 2015 - 2020
+  Universitat Politècnica de Catalunya · 2015 – 2020
 
 ## Selected Publications
 
