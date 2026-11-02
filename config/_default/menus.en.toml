@@ -1,12 +1,12 @@
 # Header: four entries. Footer: the rest (brand/README.md, "Home and navigation").
 
 [[main]]
-name = "Writing"
+name = "Articles"
 pageRef = "categories/articles"
 weight = 10
 
 [[main]]
-name = "Travel"
+name = "News"
 pageRef = "categories/updates"
 weight = 20
 

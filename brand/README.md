@@ -12,16 +12,17 @@ changing the name, not the visual system.
 
 ### Concept: the log
 
-The site is a log. Every entry, technical or personal, is a line in it.
+The site is a log. Every entry, technical or personal, is a line in it, and there are two kinds:
+
+- **Articles:** evergreen longform (category `articles`).
+- **News:** life updates, including the day-by-day trip logs (category `updates`).
 
 ```mermaid
 flowchart LR
-    log["sg. log"] --> syslog["syslog<br/>technical articles"]
-    log --> travel["travel log<br/>Senegal, Namibia… day by day"]
-    log --> changelog["changelog<br/>updates, camper, prizes"]
-    syslog -- "visual: pares thumbnail" --> entry["log entry<br/>header + title + visual"]
-    travel -- "visual: full-bleed photo" --> entry
-    changelog -- "visual: photo or pares" --> entry
+    log["sg. log"] --> articles["Articles<br/>evergreen longform"]
+    log --> news["News<br/>life updates: trips, research stays, prizes"]
+    articles -- "visual: featured image or pares" --> entry["log entry<br/>header + title + visual"]
+    news -- "visual: photo; a trip collapses into one card" --> entry
 ```
 
 ### Motto
@@ -105,8 +106,9 @@ article   2026-10-09 · 6G-RUPA
 - Date is ISO `YYYY-MM-DD`.
 - Travel entries: `Day N`, place, ISO country code, coordinates of the place (town level, two decimals).
 - Articles: the main tag. No place, because posts don't record one.
-- New front matter for travel posts: `day`, `place`, `country`, `coords`. Series grouping uses the
-  existing folder (`senegal_travel_blog`, `namibia_travel_blog`).
+- Trips are listed in `data/trips.toml` (series name → title, base place, country, coordinates and
+  the offset from `series_order` to the day number). Days inherit the base; a post that happened
+  elsewhere sets its own `place` and `coords` (Dakar and Saint-Louis days in Senegal 2025).
 
 ## Visuals
 
@@ -120,7 +122,7 @@ article   2026-10-09 · 6G-RUPA
 
 ```mermaid
 flowchart TB
-    nav["Header: sg▍ Sergio Giménez · Writing · Travel · Projects · About"]
+    nav["Header: sg▍ Sergio Giménez · Articles · News · Projects · About"]
     hero["Profile: photo · name · motto · email/github/bluesky/linkedin/mastodon"]
     feed["Log: one chronological feed<br/>consecutive days of one trip collapse into a series entry<br/>(e.g. Namibia 2026 · 10 days)"]
     foot["Footer: Now · CV · Research · Privacy"]
@@ -131,9 +133,13 @@ flowchart TB
 - One log. A trip shows up once in the home feed as a series entry; its days live on the series page.
 - Menu cut from seven entries to four; Now, CV and Research move to the footer.
 
+## Decided while building
+
+- Custom Hugo theme in `layouts/` (Blowfish removed). Search is Pagefind, built in CI after Hugo.
+- Navigation reads `Articles / News / Projects / About`, plus `search` and the theme toggle. There
+  is no travel category: trip logs are News.
+- `/posts/` is the full archive by year; the home, Articles and News pages are the card log.
+
 ## Open
 
-- Blowfish with overrides or a custom Hugo theme.
-- Whether nav reads `Writing / Travel` or `Log` now that the home is a single feed.
-- Coordinates for the Senegal and Namibia posts (front matter to fill in).
 - Invoice/PDF template with `sg_`.
