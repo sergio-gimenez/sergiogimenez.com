@@ -3,9 +3,4 @@ extended = true
 min = "0.158.0"
 
 [[imports]]
-disable = false
-path = "github.com/nunocoracao/blowfish/v3"
-
-
-[[imports]]
 path = "github.com/divinerites/plausible-hugo"

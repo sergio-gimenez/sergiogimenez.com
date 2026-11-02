@@ -1,0 +1,2 @@
+{{- /* Port of Blowfish's button. Usage: {{< button href="https://…" target="_blank" >}}Label{{< /button >}} */ -}}
+<a class="button" href="{{ .Get "href" }}"{{ with .Get "target" }} target="{{ . }}"{{ if eq . "_blank" }} rel="noopener noreferrer"{{ end }}{{ end }}>{{ .Inner | .Page.RenderString }}</a>

@@ -1,0 +1,12 @@
+{{/*
+  The mono line that opens every log entry (brand/README.md, "Log header").
+  Phase 1: date and main tag. Travel entries gain Day N, place and coordinates once the
+  front matter fields (day, place, country, coords) are filled in.
+*/}}
+<p class="log-header">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+  {{- with .Params.day }} · <b>Day {{ . }}</b>{{ end }}
+  {{- with .Params.place }} · {{ . }}{{ with $.Params.country }}, {{ . }}{{ end }}{{ end }}
+  {{- with .Params.coords }} · {{ . }}{{ end }}
+  {{- if not .Params.day }}{{ with index (.Params.tags | default slice) 0 }} · <b>{{ . }}</b>{{ end }}{{ end }}
+</p>

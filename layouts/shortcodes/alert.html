@@ -1,0 +1,8 @@
+{{- /* Port of Blowfish's alert. Usage: {{< alert "circle-info" >}}Markdown{{< /alert >}}.
+       The icon name maps to a mono glyph; unknown names fall back to "!". */ -}}
+{{- $glyphs := dict "circle-info" "i" "link" "↗" "triangle-exclamation" "!" "lightbulb" "*" }}
+{{- $icon := .Get 0 | default "triangle-exclamation" }}
+<div class="alert">
+  <span class="alert-icon" aria-hidden="true">{{ index $glyphs $icon | default "!" }}</span>
+  <div>{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
+</div>

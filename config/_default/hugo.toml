@@ -61,7 +61,7 @@ domain = "plausible.sergiogimenez.com"
     isPlainText = true
 
 [outputs]
-home = ["HTML", "RSS", "JSON", "LLMS", "LLMSFull", "Markdown"]
+home = ["HTML", "RSS", "LLMS", "LLMSFull", "Markdown"]
 page = ["HTML", "Markdown"]
 
 [related]

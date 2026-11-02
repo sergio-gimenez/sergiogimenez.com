@@ -1,0 +1,10 @@
+{{/* A plain list of log entries: header line, title, optional summary. Context: a page collection. */}}
+<ul class="entries">
+  {{ range . }}
+    <li>
+      {{ partial "log-header.html" . }}
+      <a class="title" href="{{ .RelPermalink }}">{{ .Title | emojify }}</a>
+      {{ with .Params.description }}<p class="summary">{{ . | plainify }}</p>{{ end }}
+    </li>
+  {{ end }}
+</ul>

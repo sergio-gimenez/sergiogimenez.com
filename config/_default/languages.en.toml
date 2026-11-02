@@ -11,8 +11,9 @@ rtl = false
 dateFormat = "2 January 2006"
 # logo = "profile.jpg"
 # secondaryLogo = "img/secondary-logo.png"
-description = "Passionate about networks :satellite:, music :guitar:, coding :desktop_computer:, travelling :airplane: and hiking :mountain:"
-copyright = "Copy, _right?_ :thinking_face:"
+description = "Networks, sysadmin and software engineering. Open source believer. Guitar, hiking, climbing, running and long trips."
+motto = "Happiest where networks, sysadmin and software engineering meet. Open source believer. Off the keyboard: guitar, hiking, climbing, running and long trips."
+copyright = "Copy, _right?_"
 
 [params.author]
 name = "Sergio Giménez Antón"

@@ -1,154 +1,92 @@
 {{ define "main" }}
-  {{ .Scratch.Set "scope" "single" }}
-  {{ $showReadingProgress := site.Params.article.showReadingProgress | default false }}
-  {{ if isset .Params "showreadingprogress" }}
-    {{ $showReadingProgress = .Params.showReadingProgress }}
-  {{ end }}
-  {{ if $showReadingProgress }}
-    {{ partial "reading-progress.html" . }}
-  {{ end }}
-  <article>
-    {{/* Hero */}}
-    {{ if .Params.showHero | default (site.Params.article.showHero | default false) }}
-      {{ $heroStyle := .Params.heroStyle }}
-      {{ if not $heroStyle }}{{ $heroStyle = site.Params.article.heroStyle }}{{ end }}
-      {{ $heroStyle := print "hero/" $heroStyle ".html" }}
-      {{ if templates.Exists ( printf "partials/%s" $heroStyle ) }}
-        {{ partial $heroStyle . }}
-      {{ else }}
-        {{ partial "hero/basic.html" . }}
-      {{ end }}
+{{ $isPost := in site.Params.mainSections .Section }}
+<article class="wrap narrow">
+  <header class="post-head">
+    {{ if $isPost }}{{ partial "log-header.html" . }}{{ end }}
+    <h1>{{ .Title | emojify }}</h1>
+    {{ with .Params.description }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
+    {{ with .Params.authors }}
+      {{ $names := slice }}
+      {{ range . }}{{ with index hugo.Data.authors . }}{{ $names = $names | append .name }}{{ end }}{{ end }}
+      {{ with $names }}<p class="byline">by {{ delimit . ", " " and " }}</p>{{ end }}
     {{ end }}
+  </header>
 
-    {{/* Header */}}
-    <header id="single_header" class="mt-5 max-w-prose">
-      {{ if .Params.showBreadcrumbs | default (site.Params.article.showBreadcrumbs | default false) }}
-        {{ partial "breadcrumbs.html" . }}
-      {{ end }}
-      <h1 class="mt-0 text-4xl font-extrabold text-neutral-900 dark:text-neutral">
-        {{ .Title | emojify }}
-      </h1>
-      <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
-        {{ partial "article-meta/basic.html" (dict "context" . "scope" "single") }}
-      </div>
-      {{ if not (.Params.showAuthorBottom | default (site.Params.article.showAuthorBottom | default false)) }}
-        {{ template "SingleAuthor" . }}
-      {{ end }}
-    </header>
-
-    {{/* Cross-post notice (custom): show when the original lives on another site.
-         canonicalUrl = same-language copy (also sets <link rel="canonical">);
-         originalUrl  = translated copy (no canonical: the original is another language). */}}
-    {{ with .Params.canonicalUrl | default .Params.originalUrl }}
-    <div class="original-post-notice">
-        <p>
+  {{/* Cross-post notice: canonicalUrl = same-language copy (also sets <link rel="canonical">);
+       originalUrl = translated copy (no canonical: the original is another language). */}}
+  {{ with .Params.canonicalUrl | default .Params.originalUrl }}
+    <div class="notice">
+      <p>
         This post was originally published
         {{- with $.Params.translatedFrom }} in {{ . }}{{ end }} on
         <a href="{{ . }}" target="_blank" rel="noopener noreferrer">
-            {{- $.Params.canonicalSiteName | default $.Params.originalSiteName | default "the original blog" -}}
+          {{- $.Params.canonicalSiteName | default $.Params.originalSiteName | default "the original blog" -}}
         </a>.
         {{- with $.Params.translatedFrom }} The English translation is AI-driven and has been reviewed.{{ end }}
-        </p>
+      </p>
     </div>
+  {{ end }}
+
+  {{ if and $isPost (ne .Params.showHero false) }}
+    {{ $images := .Resources.ByType "image" }}
+    {{ $feature := or ($images.GetMatch "*featured*") ($images.GetMatch "*cover*") ($images.GetMatch "*thumbnail*") }}
+    {{ with $feature }}
+      {{ $img := . }}
+      {{ if and (ne .MediaType.SubType "svg") (gt .Width 1400) }}{{ $img = .Resize "1400x webp q80" }}{{ end }}
+      <figure class="hero"><img src="{{ $img.RelPermalink }}" alt="" {{ with $img.Width }}width="{{ . }}" height="{{ $img.Height }}"{{ end }}></figure>
+    {{ end }}
+  {{ end }}
+
+  {{ $series := "" }}
+  {{ with .GetTerms "series" }}{{ $series = index . 0 }}{{ end }}
+  {{ with $series }}
+    {{ $current := $ }}
+    <details class="series-box">
+      <summary>{{ .Title }} · part {{ $current.Params.series_order | default "?" }} of {{ len .Pages }}</summary>
+      <ol>
+        {{ range sort .Pages "Params.series_order" }}
+          <li{{ if eq . $current }} aria-current="page"{{ end }}><a href="{{ .RelPermalink }}">{{ .Title | emojify }}</a></li>
+        {{ end }}
+      </ol>
+    </details>
+  {{ end }}
+
+  {{ if and .Params.showTableOfContents (in .TableOfContents "<ul") }}
+    <details class="toc" open>
+      <summary>Contents</summary>
+      {{ .TableOfContents }}
+    </details>
+  {{ end }}
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  {{ if $isPost }}
+    {{ with .GetTerms "tags" }}
+      <ul class="tags" aria-label="Tags">
+        {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}
+      </ul>
     {{ end }}
 
-    {{/* Body */}}
-    <section class="flex flex-col max-w-full mt-0 prose dark:prose-invert lg:flex-row">
-      {{ $enableToc := site.Params.article.showTableOfContents | default false }}
-      {{ $enableToc = .Params.showTableOfContents | default $enableToc }}
-      {{ $showToc := and $enableToc (in .TableOfContents "<ul") }}
-      {{ $topClass := cond (or (hasPrefix site.Params.header.layout "fixed") (eq site.Params.header.layout "floating")) "lg:top-[140px]" "lg:top-10" }}
-      {{ if $showToc }}
-        <div class="order-first lg:ms-auto px-0 lg:order-last lg:ps-8 lg:max-w-2xs">
-          <div class="toc ps-5 print:hidden lg:sticky {{ $topClass }}">
-            {{ partial "toc.html" . }}
-          </div>
-        </div>
+    {{/* Older / newer: inside the series when there is one, else inside the section. */}}
+    {{ $older := "" }}{{ $newer := "" }}
+    {{ if $series }}
+      {{ $pages := sort $series.Pages "Params.series_order" }}
+      {{ $older = $pages.Prev . }}{{ $newer = $pages.Next . }}
+    {{ else }}
+      {{ range slice .PrevInSection .NextInSection }}
+        {{ with . }}
+          {{ if .Date.Before $.Date }}{{ $older = . }}{{ else }}{{ $newer = . }}{{ end }}
+        {{ end }}
       {{ end }}
-
-
-      <div class="min-w-0 min-h-0 max-w-fit">
-        {{ partial "series/series.html" . }}
-        <div class="article-content max-w-prose mb-20">
-          {{ .Content }}
-          {{ $defaultReplyByEmail := site.Params.replyByEmail }}
-          {{ $replyByEmail := default $defaultReplyByEmail .Params.replyByEmail }}
-          {{ if $replyByEmail }}
-            {{ $replySubject := i18n "article.reply_to" (dict "Title" .Title) | default (printf "Reply to %s" .Title) }}
-            <strong class="block mt-8">
-              <a
-                class="email-link m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 hover:bg-primary-500 hover:text-neutral dark:bg-neutral-700 dark:text-neutral-300 dark:hover:bg-primary-400 dark:hover:text-neutral-800"
-                href="#"
-                data-email="{{ site.Params.Author.email | base64Encode }}"
-                data-subject="{{ replace $replySubject "\"" "'" }}">
-                {{ i18n "article.reply_by_email" | default "Reply by Email" }}
-              </a>
-              <noscript>
-                <span
-                  class="m-1 rounded bg-neutral-300 p-1.5 text-neutral-700 dark:bg-neutral-700 dark:text-neutral-300">
-                  {{ i18n "article.reply_by_email" | default "Reply by Email" }} (require JavaScript)
-                </span>
-              </noscript>
-            </strong>
-          {{ end }}
-        </div>
-        {{ if (.Params.showAuthorBottom | default (site.Params.article.showAuthorBottom | default false)) }}
-          {{ template "SingleAuthor" . }}
-        {{ end }}
-        {{ partial "series/series-closed.html" . }}
-        {{ partial "sharing-links.html" . }}
-        {{ partial "related.html" . }}
-      </div>
-    </section>
-
-    {{/* Footer */}}
-    <footer class="pt-8 max-w-prose print:hidden">
-      {{ partial "article-pagination.html" . }}
-      {{ partial "article-comments.html" . }}
-    </footer>
-  </article>
-{{ end }}
-
-{{ define "SingleAuthor" }}
-  {{ $authorsData := hugo.Data.authors }}
-  {{ $taxonomies := site.Taxonomies.authors }}
-  {{ $baseURL := site.BaseURL }}
-  {{ $taxonomyLink := 0 }}
-  {{ $showAuthor := 0 }}
-  {{ $isAuthorBottom := (.Params.showAuthorBottom | default ( site.Params.article.showAuthorBottom | default false)) }}
-
-  {{ if not (strings.HasSuffix $baseURL "/") }}
-    {{ $baseURL = delimit (slice $baseURL "/") "" }}
-  {{ end }}
-
-  {{ if .Page.Params.authors }}
-    {{ range $author := .Page.Params.authors }}
-      {{ $authorData := index $authorsData $author }}
-      {{- if $authorData -}}
-        {{ range $taxonomyname, $taxonomy := $taxonomies }}
-          {{ if (eq $taxonomyname $author) }}
-            {{ $taxonomyLink = delimit (slice $baseURL "authors/" $author "/") "" }}
-          {{ end }}
-        {{ end }}
-
-        {{ $finalLink := $taxonomyLink }}
-        {{ $currentLang := site.Language.Name }}
-        {{ if eq site.LanguagePrefix "" }}
-          {{ $finalLink = printf "%sauthors/%s/" $baseURL $author }}
-        {{ else }}
-          {{ $finalLink = printf "%s%s/authors/%s/" $baseURL $currentLang $author }}
-        {{ end }}
-        {{ partial "author-extra.html" (dict "context" . "data" $authorData "link" $finalLink) }}
-      {{- end -}}
     {{ end }}
-  {{ else }}
-    {{ if .Params.showAuthor | default (site.Params.article.showAuthor | default true) }}
-      {{ $showAuthor = 1 }}
-      {{ partial "author.html" . }}
+    {{ if or $older $newer }}
+      <nav class="pager" aria-label="More entries">
+        {{ with $older }}<a href="{{ .RelPermalink }}"><span>← {{ if $series }}previous{{ else }}older{{ end }}</span>{{ .Title | emojify }}</a>{{ end }}
+        {{ with $newer }}<a class="next" href="{{ .RelPermalink }}"><span>{{ if $series }}next{{ else }}newer{{ end }} →</span>{{ .Title | emojify }}</a>{{ end }}
+      </nav>
     {{ end }}
   {{ end }}
-
-  {{ if or $taxonomyLink $showAuthor }}
-    <div class="{{ cond $isAuthorBottom "mb-10" "mb-5" }}"></div>
-  {{ end }}
+</article>
 {{ end }}

@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{ $author := site.Params.author }}
+<div class="wrap">
+  <section class="profile">
+    {{ with resources.Get $author.image }}
+      {{ $img := .Fill "224x224 webp q85" }}
+      <img src="{{ $img.RelPermalink }}" width="112" height="112" alt="{{ $author.name }}">
+    {{ end }}
+    <h1>{{ $author.name }}</h1>
+    {{ with site.Params.motto }}<p class="motto">{{ . }}</p>{{ end }}
+    <ul class="links" aria-label="Elsewhere">
+      {{ range $author.links }}
+        {{ range $name, $url := . }}
+          <li><a href="{{ $url }}" rel="me">{{ $name }}</a></li>
+        {{ end }}
+      {{ end }}
+    </ul>
+  </section>
+
+  {{/* Phase 1: a plain list. Phase 2 turns this into the log with photos, pares thumbnails
+       and trips collapsed into one series entry. */}}
+  {{ $posts := where site.RegularPages "Section" "in" site.Params.mainSections }}
+  <h2 class="section-head"><span>Log</span><a href="{{ "posts/" | relURL }}">all entries →</a></h2>
+  {{ partial "entry-list.html" (first (site.Params.homeEntries | default 12) $posts) }}
+</div>
+{{ end }}

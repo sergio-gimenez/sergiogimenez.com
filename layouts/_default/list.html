@@ -1,0 +1,23 @@
+{{ define "main" }}
+<div class="wrap">
+  <header class="list-head">
+    <h1>{{ .Title | emojify }}</h1>
+    {{ with .Params.description }}<p>{{ . | markdownify }}</p>{{ end }}
+  </header>
+
+  {{ if eq .Kind "taxonomy" }}
+    {{/* /tags/, /categories/, /series/: every term with its entry count. */}}
+    <ul class="entries">
+      {{ range .Pages.ByTitle }}
+        <li><a class="title" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a><p class="log-header">{{ len .Pages }} entries</p></li>
+      {{ end }}
+    </ul>
+  {{ else }}
+    {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+    {{ range .RegularPagesRecursive.GroupByDate "2006" }}
+      <h2 class="year">{{ .Key }}</h2>
+      {{ partial "entry-list.html" .Pages }}
+    {{ end }}
+  {{ end }}
+</div>
+{{ end }}
