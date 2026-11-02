@@ -9,6 +9,7 @@
       {{ range site.Menus.main }}
         <a href="{{ .URL }}"{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
       {{ end }}
+      <a class="search-link" href="{{ "search/" | relURL }}" aria-label="Search">search</a>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme">dark</button>
     </nav>
   </div>

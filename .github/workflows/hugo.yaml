@@ -59,6 +59,8 @@ jobs:
           hugo \
             --gc \
             --minify
+      - name: Build the search index
+        run: npx -y pagefind@1.5.2 --site public
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

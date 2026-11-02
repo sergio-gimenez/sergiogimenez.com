@@ -3,7 +3,7 @@
 <article class="wrap narrow">
   <header class="post-head">
     {{ if $isPost }}{{ partial "log-header.html" . }}{{ end }}
-    <h1>{{ .Title | emojify }}</h1>
+    <h1 data-pagefind-meta="title">{{ .Title | emojify }}</h1>
     {{ with .Params.description }}<p class="lede">{{ . | markdownify }}</p>{{ end }}
     {{ with .Params.authors }}
       {{ $names := slice }}
@@ -58,7 +58,7 @@
     </details>
   {{ end }}
 
-  <div class="prose">
+  <div class="prose" data-pagefind-body>
     {{ .Content }}
   </div>
 

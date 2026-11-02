@@ -1,4 +1,5 @@
 ---
+title: "About"
 showDate : false
 showTableOfContents : false
 showDateOnlyInArticle : false

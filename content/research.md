@@ -1,4 +1,5 @@
 ---
+title: "Publications"
 showDate : false
 showAuthor : false
 showDateOnlyInArticle : false
@@ -17,7 +18,6 @@ showLikes: false
 layoutBackgroundHeaderSpace: false
 ---
 
-# Publications
 
 *Last updated: October 13, 2026*
 

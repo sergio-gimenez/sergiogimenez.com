@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{/* Pagefind UI. The index is built after Hugo by `npx pagefind --site public` (see the CI
+     workflow); under `hugo server` there is no index, so the page says so instead. */}}
+<div class="wrap narrow">
+  <header class="list-head">
+    <h1>Search</h1>
+    <p>Every post and page on the site.</p>
+  </header>
+  <div id="search"></div>
+  <p class="log-header" id="search-missing" hidden>The search index is built at deploy time and is not available in this preview.</p>
+</div>
+<link rel="stylesheet" href="{{ "pagefind/pagefind-ui.css" | relURL }}">
+<script src="{{ "pagefind/pagefind-ui.js" | relURL }}" onerror="document.getElementById('search-missing').hidden = false"></script>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (!window.PagefindUI) return;
+    var ui = new PagefindUI({ element: "#search", showSubResults: true, showImages: false, resetStyles: false });
+    var q = new URLSearchParams(location.search).get("q");
+    if (q) ui.triggerSearch(q);
+    var input = document.querySelector("#search input");
+    if (input) input.focus();
+  });
+</script>
+{{ end }}

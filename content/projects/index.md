@@ -1,4 +1,5 @@
 ---
+title: "My Projects and Contributions"
 showTableOfContents : true
 showDate : false
 showAuthor : false
@@ -17,7 +18,6 @@ showLikes: false
 layoutBackgroundHeaderSpace: false
 ---
 
-# My Projects and Contributions
 
 This page is a curated overview of the projects I build, maintain, or contribute to. The rest of this page adds context about the longer-term initiatives and communities behind that work.
 

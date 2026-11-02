@@ -89,6 +89,7 @@ main { min-height: 60vh; }
 .site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .95rem; }
 .site-nav a { color: var(--muted); text-decoration: none; padding-block: .2rem; }
 .site-nav a:hover, .site-nav a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--orange); }
+.site-nav .search-link { font-family: var(--mono); font-size: .78rem; }
 .theme-toggle { font: inherit; font-family: var(--mono); font-size: .78rem; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px; padding: .2rem .65rem; cursor: pointer; }
 .theme-toggle:hover { color: var(--ink); border-color: var(--muted); }
 
@@ -211,6 +212,22 @@ pre:hover .copy-code, .copy-code:focus-visible { opacity: 1; }
 .two-figures { display: flex; justify-content: center; align-items: flex-start; gap: 1rem; margin-block: 0 .5rem; }
 .two-figures figure { flex: 1 1 0; min-width: 0; margin: 0; }
 .two-figures img { width: 100%; max-height: 400px; object-fit: cover; border-radius: var(--radius); }
+
+/* Pagefind UI, themed through its own variables */
+#search {
+  --pagefind-ui-scale: .9;
+  --pagefind-ui-primary: var(--link);
+  --pagefind-ui-text: var(--ink);
+  --pagefind-ui-background: var(--surface);
+  --pagefind-ui-border: var(--line);
+  --pagefind-ui-tag: var(--paper);
+  --pagefind-ui-border-width: 1px;
+  --pagefind-ui-border-radius: 4px;
+  --pagefind-ui-font: var(--sans);
+}
+#search .pagefind-ui__result-title { font-family: var(--mono); font-weight: 600; letter-spacing: -0.02em; }
+#search .pagefind-ui__search-input { font-family: var(--mono); }
+#search mark { background: none; color: var(--link); font-weight: 600; }
 
 @media print {
   .site-header, .site-footer, .no-print, .theme-toggle, .copy-code { display: none !important; }
