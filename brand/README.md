@@ -122,22 +122,23 @@ article   2026-10-09 · 6G-RUPA
 
 ```mermaid
 flowchart TB
-    nav["Header: sg▍ Sergio Giménez · Articles · News · Projects · About"]
+    nav["Header: sg▍ Sergio Giménez · Articles · News · Projects · About · CV"]
     hero["Profile: photo · name · motto · email/github/bluesky/linkedin/mastodon"]
     feed["Log: one chronological feed<br/>consecutive days of one trip collapse into a series entry<br/>(e.g. Namibia 2026 · 10 days)"]
-    foot["Footer: Now · CV · Research · Privacy"]
+    foot["Footer: Now · Research · All posts · RSS"]
     nav --> hero --> feed --> foot
 ```
 
 - Profile hero as today: centred photo, name in Plex Mono, motto, links.
 - One log. A trip shows up once in the home feed as a series entry; its days live on the series page.
-- Menu cut from seven entries to four; Now, CV and Research move to the footer.
+- Menu cut from seven entries to five; Now and Research move to the footer.
 
 ## Decided while building
 
 - Custom Hugo theme in `layouts/` (Blowfish removed). Search is Pagefind, built in CI after Hugo.
-- Navigation reads `Articles / News / Projects / About`, plus `search` and the theme toggle. There
-  is no travel category: trip logs are News.
+- Navigation reads `Articles / News / Projects / About / CV`, plus `search` and the theme toggle.
+  The CV is the one exception to four entries: the site is also a professional card. There is no
+  travel category: trip logs are News.
 - `/posts/` is the full archive by year; the home, Articles and News pages are the card log.
 
 ## Open
