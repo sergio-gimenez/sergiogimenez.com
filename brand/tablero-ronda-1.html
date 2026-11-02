@@ -1,0 +1,488 @@
+<title>Marca Sergio Giménez</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Martian+Mono:wght@400;600&family=Source+Code+Pro:wght@400;600&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap">
+<style>
+/* Layout: same "tablero" format as the MSP boards. One band per decision (phrase, palette, type, symbol, diagram),
+   then a live home preview fed by the picks, then the copy-out block. Board chrome stays neutral so brand samples carry the colour. */
+:root {
+  --bg: #F3F4F3;
+  --surface: #FFFFFF;
+  --fg: #1B2120;
+  --muted: #5C6663;
+  --line: #D8DDDB;
+  --strong: #1B2120;
+  --pick: #2C5FA0;
+  --ui: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121615; --surface: #1A1F1E; --fg: #E5EAE8; --muted: #9AA5A1; --line: #2D3533; --strong: #E5EAE8; --pick: #8DB4E8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121615; --surface: #1A1F1E; --fg: #E5EAE8; --muted: #9AA5A1; --line: #2D3533; --strong: #E5EAE8; --pick: #8DB4E8;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font: 16px/1.55 var(--ui);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 72px;
+}
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 64px; }
+.kicker, .label { font-size: .74rem; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.muted { color: var(--muted); }
+
+header.intro { display: grid; gap: 14px; max-width: 72ch; }
+header.intro h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; }
+.context { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 8px; }
+.context div { border-left: 2px solid var(--line); padding-left: 12px; font-size: .92rem; color: var(--muted); }
+.context b { color: var(--fg); }
+
+section.band { display: grid; gap: 20px; padding-top: 28px; border-top: 2px solid var(--strong); }
+.band-head { display: grid; gap: 6px; max-width: 72ch; }
+.band-head h2 { font-size: 1.5rem; line-height: 1.2; }
+
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.grid.four { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+/* Selectable card: a label wrapping a visually hidden radio */
+.opt { position: relative; display: grid; gap: 12px; align-content: start; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 10px; padding: 16px; cursor: pointer; min-width: 0; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt:hover { border-color: var(--muted); }
+.opt:has(input:checked) { border-color: var(--pick); box-shadow: 0 0 0 2px var(--pick); }
+.opt:has(input:focus-visible) { outline: 3px solid var(--pick); outline-offset: 3px; }
+.opt h3 { font-size: 1.05rem; }
+.opt .tick { position: absolute; top: 12px; right: 12px; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line);
+  display: grid; place-items: center; font-size: .8rem; color: transparent; }
+.opt:has(input:checked) .tick { background: var(--pick); border-color: var(--pick); color: var(--surface); }
+
+/* Phrases */
+.phrase { font-size: 1.25rem; line-height: 1.3; font-weight: 700; padding-right: 26px; }
+.voice { font-size: .9rem; color: var(--muted); }
+
+/* Palettes */
+.chips { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+.chips span { height: 64px; display: flex; align-items: flex-end; padding: 6px; font-size: .66rem; font-family: var(--mono); }
+.pal-sample { border-radius: 6px; padding: 12px 14px; display: grid; gap: 4px; font-size: .9rem; border: 1px solid var(--line); }
+.pal-sample .t { font-weight: 700; }
+.pal-sample .l { text-decoration: underline; text-underline-offset: 3px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* Type */
+.spec-d { font-size: 1.6rem; line-height: 1.15; padding-right: 26px; }
+.spec-b { font-size: 1rem; line-height: 1.55; }
+.spec-m { font-size: .82rem; padding: 8px 10px; border-radius: 6px; background: var(--bg); overflow-x: auto; white-space: nowrap; }
+
+/* Symbols */
+.sym { display: grid; gap: 12px; align-content: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+.sym.viewing { border-color: var(--pick); }
+.stage { border-radius: 8px; min-height: 120px; display: grid; place-items: center; padding: 16px; cursor: pointer; border: 1px solid var(--line); }
+.stage:focus-visible { outline: 3px solid var(--pick); outline-offset: 3px; }
+.sym-row { display: flex; align-items: center; gap: 12px; }
+.tile { width: 48px; height: 48px; border-radius: 11px; display: grid; place-items: center; flex: none; overflow: hidden; }
+.tile.s { width: 24px; height: 24px; border-radius: 6px; }
+.rate { display: flex; flex-wrap: wrap; gap: 6px; }
+.rate label { cursor: pointer; }
+.rate input { position: absolute; opacity: 0; pointer-events: none; }
+.rate span { display: inline-block; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: .86rem; }
+.rate input:checked + span { background: var(--pick); border-color: var(--pick); color: var(--surface); }
+.rate input:focus-visible + span { outline: 3px solid var(--pick); outline-offset: 2px; }
+
+/* Wordmark pieces, coloured through brand vars set by JS on the nearest .brand container */
+.wm { font-family: var(--b-display); font-weight: var(--b-dw); font-stretch: var(--b-stretch); letter-spacing: var(--b-track); color: var(--b-fg); line-height: 1; white-space: nowrap; display: inline-flex; align-items: baseline; }
+.wm .dot { display: inline-block; width: .2em; height: .2em; border-radius: 50%; background: var(--b-dot); margin-left: .05em; }
+.wm .cur { display: inline-block; width: .5em; height: .78em; background: var(--b-dot); margin-left: .08em; transform: translateY(.08em); animation: blink 1.1s steps(1) infinite; }
+.wm svg { height: .62em; width: auto; align-self: center; margin: 0 .04em; overflow: visible; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .wm .cur { animation: none; } }
+
+/* Brand containers */
+.brand { background: var(--b-bg); color: var(--b-fg); }
+
+/* Diagram */
+.diag { width: 100%; height: auto; display: block; }
+.diag .box { fill: var(--b-surface); stroke: var(--b-fg); stroke-width: 1.5; }
+.diag .edge { stroke: var(--b-fg); stroke-width: 1.5; }
+.diag .edge.hl { stroke: var(--b-a2); stroke-width: 2.5; }
+.diag .txt { fill: var(--b-fg); font-family: var(--b-mono); font-size: 13px; }
+.diag .lbl { fill: var(--b-muted); font-family: var(--b-mono); font-size: 11px; }
+.diag .pkt { fill: var(--b-dot); }
+.diag-wrap { border-radius: 10px; padding: 20px; border: 1px solid var(--line); overflow-x: auto; }
+.diag-wrap svg { min-width: 480px; }
+
+/* Preview mock */
+.preview-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.seg button { font: inherit; font-size: .86rem; padding: 6px 14px; background: transparent; color: var(--fg); border: 0; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.seg button:focus-visible { outline: 3px solid var(--pick); outline-offset: -3px; }
+.mock { border-radius: 12px; border: 1px solid var(--line); overflow: hidden; font-family: var(--b-body); }
+.m-inner { max-width: 860px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+.m-nav { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-block: 18px; border-bottom: 1px solid var(--b-line); }
+.m-brand { display: inline-flex; align-items: center; gap: 12px; font-size: 1.5rem; text-decoration: none; }
+.m-brand .nm { font-family: var(--b-body); font-size: .95rem; color: var(--b-fg); font-weight: 600; letter-spacing: 0; }
+.m-nav nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: .92rem; }
+.m-nav nav span { color: var(--b-muted); }
+.m-nav nav span.on { color: var(--b-fg); box-shadow: inset 0 -2px 0 var(--b-dot); }
+.m-hero { padding-block: clamp(32px, 6vw, 56px) 24px; display: grid; gap: 14px; }
+.m-tag { font-family: var(--b-display); font-weight: var(--b-dw); font-stretch: var(--b-stretch); letter-spacing: var(--b-track);
+  font-size: clamp(1.6rem, 4.2vw, 2.5rem); line-height: 1.12; color: var(--b-fg); max-width: 24ch; }
+.m-sub { color: var(--b-muted); max-width: 62ch; font-size: 1rem; line-height: 1.6; }
+.m-sub a { color: var(--b-link); text-decoration: underline; text-underline-offset: 3px; }
+.m-diag { padding-block: 8px 28px; overflow-x: auto; }
+.m-diag svg { min-width: 480px; }
+.m-diag figcaption { font-family: var(--b-mono); font-size: .72rem; color: var(--b-muted); margin-top: 6px; }
+.m-sec { padding-block: 8px 28px; display: grid; gap: 4px; }
+.m-h { font-family: var(--b-mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--b-muted); padding-bottom: 8px; border-bottom: 1px solid var(--b-line); }
+.m-item { display: grid; grid-template-columns: 6.5rem 1fr; gap: 4px 16px; padding-block: 12px; border-bottom: 1px solid var(--b-line); align-items: baseline; }
+.m-item time { font-family: var(--b-mono); font-size: .78rem; color: var(--b-muted); font-variant-numeric: tabular-nums; }
+.m-item .t { color: var(--b-fg); font-weight: 600; font-size: 1.02rem; }
+.m-item .tags { grid-column: 2; font-family: var(--b-mono); font-size: .72rem; color: var(--b-link); }
+.m-foot { padding-block: 20px 28px; font-family: var(--b-mono); font-size: .74rem; color: var(--b-muted); display: flex; flex-wrap: wrap; gap: 8px 20px; }
+@media (max-width: 520px) { .m-item { grid-template-columns: 1fr; } .m-item .tags { grid-column: 1; } }
+
+/* Send */
+.send { display: grid; gap: 14px; }
+textarea { width: 100%; font: .95rem/1.5 var(--ui); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; resize: vertical; }
+textarea:focus-visible { outline: 3px solid var(--pick); outline-offset: 2px; }
+pre.out { margin: 0; font: .86rem/1.55 var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.btn { font: inherit; font-weight: 700; padding: 10px 18px; border-radius: 8px; border: 0; background: var(--fg); color: var(--bg); cursor: pointer; justify-self: start; }
+.btn:focus-visible { outline: 3px solid var(--pick); outline-offset: 3px; }
+.status { font-size: .9rem; color: var(--muted); min-height: 1.4em; }
+</style>
+
+<div class="wrap">
+  <header class="intro">
+    <p class="kicker">Marca sg. · ronda 1 de 2</p>
+    <h1>Sergio: elige frase, color, letra y símbolo</h1>
+    <p class="muted">Esta ronda abre opciones; la segunda cierra una sola dirección y la aplica a la web. Lo que eliges arriba se ve abajo, en una home de ejemplo con tu contenido real.</p>
+    <div class="context">
+      <div><b>Una sola marca.</b> sg. eres tú: investigación, escritos, proyectos. El sistema queda preparado para una submarca si el MSP crece.</div>
+      <div><b>Servicios fuera por ahora.</b> Nada de /servicios hasta tener alta y compatibilidad resueltas.</div>
+      <div><b>Hipótesis.</b> El diagrama es tu elemento gráfico, como las líneas en i2CAT. Lo votas en el punto 5.</div>
+    </div>
+  </header>
+
+  <section class="band" aria-labelledby="h-phrase">
+    <div class="band-head">
+      <p class="label">1 · Lo primero que se lee</p>
+      <h2 id="h-phrase">La frase de la home</h2>
+      <p class="muted">La web está en inglés, así que la frase también. Cada una lleva una voz distinta.</p>
+    </div>
+    <div class="grid" id="phrases"></div>
+  </section>
+
+  <section class="band" aria-labelledby="h-pal">
+    <div class="band-head">
+      <p class="label">2 · Color</p>
+      <h2 id="h-pal">La paleta</h2>
+      <p class="muted">Cada una sale de tu mundo. La muestra pequeña es cómo se ve un título con enlace, en claro y en oscuro.</p>
+    </div>
+    <div class="grid" id="palettes"></div>
+  </section>
+
+  <section class="band" aria-labelledby="h-type">
+    <div class="band-head">
+      <p class="label">3 · Letra</p>
+      <h2 id="h-type">La pareja tipográfica</h2>
+      <p class="muted">Títulos, texto y código. El código importa: aparece en tus posts y en tus diagramas.</p>
+    </div>
+    <div class="grid" id="types"></div>
+  </section>
+
+  <section class="band" aria-labelledby="h-sym">
+    <div class="band-head">
+      <p class="label">4 · Símbolo</p>
+      <h2 id="h-sym">De dónde sale el símbolo</h2>
+      <p class="muted">Se dibujan con la paleta y la letra que tengas elegidas. Puntúa cada uno; pulsa la muestra para verla en la home.</p>
+    </div>
+    <div class="grid four" id="symbols"></div>
+  </section>
+
+  <section class="band" aria-labelledby="h-diag">
+    <div class="band-head">
+      <p class="label">5 · Elemento gráfico</p>
+      <h2 id="h-diag">El diagrama como firma</h2>
+      <p class="muted">Tus posts ya tienen diagramas de cajas y flechas. La propuesta es que sean el recurso visual de toda la marca: cabeceras, miniaturas, presentaciones. Siempre con las flechas etiquetadas.</p>
+    </div>
+    <div class="diag-wrap brand" id="diag-sample"></div>
+    <div class="rate" id="rate-diag"></div>
+  </section>
+
+  <section class="band" aria-labelledby="h-preview">
+    <div class="band-head">
+      <p class="label">6 · Así quedaría</p>
+      <h2 id="h-preview">Tu home con lo elegido</h2>
+      <p class="muted">Menú reducido a cuatro entradas; Now y CV pasan al pie. Es una maqueta, no la web final.</p>
+    </div>
+    <div class="preview-bar">
+      <p class="muted" id="preview-desc"></p>
+      <div class="seg" role="group" aria-label="Modo de la maqueta">
+        <button type="button" id="mode-light" aria-pressed="true">Claro</button>
+        <button type="button" id="mode-dark" aria-pressed="false">Oscuro</button>
+      </div>
+    </div>
+    <div class="mock brand" id="mock"></div>
+  </section>
+
+  <section class="band send" aria-labelledby="h-send">
+    <div class="band-head">
+      <p class="label">7 · Enviar</p>
+      <h2 id="h-send">Pégame tus elecciones</h2>
+      <p class="muted">Copia el texto y pégalo en la conversación. Lo que no elijas sale como «sin elegir».</p>
+    </div>
+    <label class="label" for="notes">Notas (opcional)</label>
+    <textarea id="notes" rows="3" placeholder="Ej.: me gusta el naranja pero más apagado; la frase 3 con otra palabra al final…"></textarea>
+    <pre class="out" id="out"></pre>
+    <button class="btn" type="button" id="copy">Copiar elecciones</button>
+    <p class="status" id="status" role="status"></p>
+  </section>
+</div>
+
+<script>
+const PHRASES = [
+  { id: 'f1', name: 'Ingeniero de campo', text: 'I design networks, run the machines under them, and write the software in between.',
+    voice: 'Directa, primera persona, tres verbos para tres oficios. Dice qué haces sin títulos.' },
+  { id: 'f2', name: 'Investigador', text: 'Network researcher at i2CAT. I study how packets find their way, and build the systems that carry them.',
+    voice: 'Sobria, la credencial primero. Más académica; buena para quien llega desde un paper.' },
+  { id: 'f3', name: 'Divulgador', text: 'I follow packets through the layers and write down what I find.',
+    voice: 'Curiosa, explicativa. Conecta con tus posts («Follow a ping through the layers»).' },
+];
+
+const PALETTES = [
+  { id: 'p1', name: 'Patch panel', story: 'Los cuatro pares del cable Ethernet T568B (naranja, verde, azul, marrón) sobre gris acero. Los colores ya tienen función: sirven para distinguir flujos en un diagrama.',
+    chips: [['Acero', '#1C232B', '#fff'], ['Naranja', '#C8641E', '#fff'], ['Verde', '#3C8A55', '#fff'], ['Azul', '#2C64A8', '#fff'], ['Marrón', '#7A5A3E', '#fff']],
+    light: { bg: '#F4F4F1', surface: '#FFFFFF', fg: '#1C232B', muted: '#5E6670', line: '#DADCD8', dot: '#C8641E', a2: '#2C64A8', link: '#9E4E18' },
+    dark:  { bg: '#161B21', surface: '#1E242B', fg: '#E9EBED', muted: '#9AA3AD', line: '#313942', dot: '#E88A44', a2: '#6E9FD8', link: '#F0A060' } },
+  { id: 'p2', name: 'Cianotipo', story: 'Los planos azules de ingeniería: azul de Prusia y un amarillo de rotulador para marcar por dónde va el paquete. En oscuro se convierte en el plano.',
+    chips: [['Prusia', '#1F4E8C', '#fff'], ['Rotulador', '#D99A1E', '#12233B'], ['Tinta', '#12233B', '#fff'], ['Línea', '#5B83B8', '#fff'], ['Papel', '#F1F4F8', '#12233B']],
+    light: { bg: '#F1F4F8', surface: '#FFFFFF', fg: '#12233B', muted: '#56657A', line: '#CFD9E5', dot: '#D99A1E', a2: '#1F4E8C', link: '#1F4E8C' },
+    dark:  { bg: '#0F2036', surface: '#152A47', fg: '#E4ECF6', muted: '#9DB0C8', line: '#2A4266', dot: '#F0BD45', a2: '#8DB6EA', link: '#9CC1EE' } },
+  { id: 'p3', name: 'Señal', story: 'Continuidad con tu favicon: tinta verde casi negra y el punto teal como señal de vida. Lo que ya tienes, ordenado en un sistema.',
+    chips: [['Tinta', '#15201C', '#fff'], ['Señal', '#00CB95', '#15201C'], ['Teal texto', '#00785E', '#fff'], ['Musgo', '#5B6964', '#fff'], ['Niebla', '#F4F6F4', '#15201C']],
+    light: { bg: '#F4F6F4', surface: '#FFFFFF', fg: '#15201C', muted: '#5B6964', line: '#D7DEDA', dot: '#00CB95', a2: '#00876A', link: '#00785E' },
+    dark:  { bg: '#121A17', surface: '#18221E', fg: '#E6EDEA', muted: '#97A6A0', line: '#2B3732', dot: '#00CB95', a2: '#2FD3A2', link: '#3DDBAB' } },
+];
+
+const TYPES = [
+  { id: 't1', name: 'Paper', story: 'Serif para títulos y sans para leer, como un paper bien maquetado. La más académica; aguanta textos largos.',
+    display: '\'Source Serif 4\', Georgia, serif', dw: 600, stretch: '100%', track: '-0.01em',
+    body: '\'Source Sans 3\', system-ui, sans-serif', mono: '\'Source Code Pro\', ui-monospace, monospace' },
+  { id: 't2', name: 'RFC', story: 'Títulos en mono, como un RFC o una terminal, con una sans de la misma familia para el texto. Dice «ingeniero» sin adornos.',
+    display: '\'IBM Plex Mono\', ui-monospace, monospace', dw: 600, stretch: '100%', track: '-0.02em',
+    body: '\'IBM Plex Sans\', system-ui, sans-serif', mono: '\'IBM Plex Mono\', ui-monospace, monospace' },
+  { id: 't3', name: 'Placa', story: 'Grotesca ancha de rótulo industrial, como las etiquetas de un rack, con la misma familia estrecha para el texto. La más gráfica.',
+    display: '\'Archivo\', system-ui, sans-serif', dw: 700, stretch: '125%', track: '-0.01em',
+    body: '\'Archivo\', system-ui, sans-serif', mono: '\'Martian Mono\', ui-monospace, monospace' },
+];
+
+const SYMBOLS = [
+  { id: 's1', name: 'sg. (punto)', story: 'El que ya tienes. El punto es un paquete o un nodo. Funciona bien como favicon.' },
+  { id: 's2', name: 's–g (enlace)', story: 'Dos extremos y un enlace: la red mínima. La s y la g son los dos hosts.' },
+  { id: 's3', name: 'Pila', story: 'Tres capas desplazadas y un paquete que las cruza. Sin letras: icono puro, necesita el nombre al lado.' },
+  { id: 's4', name: 'sg▍ (cursor)', story: 'sg con el cursor de una terminal. Muy sysadmin. Riesgo: se gasta rápido si se usa en todo.' },
+];
+
+const RATINGS = ['Me gusta', 'Puede ser', 'No'];
+
+const state = {
+  pick: { phrase: null, palette: null, type: null },
+  view: { phrase: 'f1', palette: 'p3', type: 't1', symbol: 's1', mode: 'light' },
+  rate: {},
+  notes: '',
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem('marca-sg-r1') || 'null');
+  if (saved) { Object.assign(state.pick, saved.pick || {}); Object.assign(state.view, saved.view || {}); state.rate = saved.rate || {}; state.notes = saved.notes || ''; }
+} catch (e) {}
+function save() { try { localStorage.setItem('marca-sg-r1', JSON.stringify(state)); } catch (e) {} }
+
+const byId = (arr, id) => arr.find(x => x.id === id);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function brandVars(el, pal, type, mode) {
+  const c = pal[mode];
+  const v = { bg: c.bg, surface: c.surface, fg: c.fg, muted: c.muted, line: c.line, dot: c.dot, a2: c.a2, link: c.link,
+    display: type.display, dw: type.dw, stretch: type.stretch, track: type.track, body: type.body, mono: type.mono };
+  for (const k in v) el.style.setProperty('--b-' + k, v[k]);
+}
+
+function mark(id) {
+  if (id === 's1') return '<span class="wm">sg<i class="dot"></i></span>';
+  if (id === 's2') return '<span class="wm">s<svg viewBox="0 0 48 16" aria-hidden="true"><line x1="5" y1="8" x2="43" y2="8" stroke="var(--b-fg)" stroke-width="2.6"/><circle cx="5" cy="8" r="4.6" fill="var(--b-fg)"/><circle cx="43" cy="8" r="4.6" fill="var(--b-dot)"/></svg>g</span>';
+  if (id === 's3') return '<span class="wm"><svg viewBox="0 0 40 40" style="height:1em" aria-hidden="true"><rect x="2" y="5" width="26" height="6" rx="1.5" fill="var(--b-fg)"/><rect x="9" y="17" width="26" height="6" rx="1.5" fill="var(--b-fg)"/><rect x="2" y="29" width="26" height="6" rx="1.5" fill="var(--b-fg)"/><circle cx="35" cy="8" r="3.4" fill="var(--b-dot)"/><path d="M35 12 V 26" stroke="var(--b-dot)" stroke-width="1.8" stroke-dasharray="2 2.5"/></svg></span>';
+  return '<span class="wm">sg<i class="cur"></i></span>';
+}
+
+// Favicon tile: brand inverted (ink ground, paper mark), dot keeps its colour.
+function tile(id, pal, type, small) {
+  const c = pal.light;
+  const style = `background:${c.fg};--b-fg:${c.bg};--b-dot:${c.dot};--b-display:${type.display};--b-dw:${type.dw};--b-stretch:${type.stretch};--b-track:${type.track};font-size:${(small ? 11 : 20) * (id === 's2' ? 0.68 : 1)}px`;
+  return `<span class="tile${small ? ' s' : ''}" style="${style}">${mark(id)}</span>`;
+}
+
+function diagram() {
+  return `<svg class="diag" viewBox="0 0 640 130" role="img" aria-label="Diagrama: un paquete va del UE al gNB por radio, del gNB al UPF por N3 GTP-U y del UPF a Internet por N6">
+    <line class="edge" x1="106" y1="75" x2="176" y2="75"/>
+    <line class="edge hl" x1="272" y1="75" x2="368" y2="75"/>
+    <line class="edge" x1="464" y1="75" x2="534" y2="75"/>
+    <text class="lbl" x="141" y="62" text-anchor="middle">radio</text>
+    <text class="lbl" x="320" y="62" text-anchor="middle">N3 · GTP-U</text>
+    <text class="lbl" x="499" y="62" text-anchor="middle">N6</text>
+    <rect class="box" x="10" y="55" width="96" height="40" rx="4"/>
+    <rect class="box" x="176" y="55" width="96" height="40" rx="4"/>
+    <rect class="box" x="368" y="55" width="96" height="40" rx="4"/>
+    <rect class="box" x="534" y="55" width="96" height="40" rx="4"/>
+    <text class="txt" x="58" y="80" text-anchor="middle">UE</text>
+    <text class="txt" x="224" y="80" text-anchor="middle">gNB</text>
+    <text class="txt" x="416" y="80" text-anchor="middle">UPF</text>
+    <text class="txt" x="582" y="80" text-anchor="middle">Internet</text>
+    <circle class="pkt" cx="330" cy="75" r="6"/>
+    <text class="lbl" x="10" y="122">fig. 1 · ICMP echo request, plano de usuario</text>
+  </svg>`;
+}
+
+function radioCard(group, item, inner) {
+  const checked = state.pick[group] === item.id ? 'checked' : '';
+  return `<label class="opt"><input type="radio" name="${group}" value="${item.id}" ${checked}><span class="tick" aria-hidden="true">✓</span>${inner}</label>`;
+}
+
+function rateGroup(key) {
+  return RATINGS.map(r => `<label><input type="radio" name="rate-${key}" value="${r}" ${state.rate[key] === r ? 'checked' : ''}><span>${r}</span></label>`).join('');
+}
+
+function renderStatic() {
+  $('phrases').innerHTML = PHRASES.map(p => radioCard('phrase', p,
+    `<p class="label">${p.name}</p><p class="phrase">${esc(p.text)}</p><p class="voice">${p.voice}</p>`)).join('');
+
+  $('palettes').innerHTML = PALETTES.map(p => {
+    const chips = p.chips.map(([n, hex, ink]) => `<span style="background:${hex};color:${ink}">${n}<br>${hex}</span>`).join('');
+    const sample = m => `<div class="pal-sample" style="background:${p[m].bg};color:${p[m].fg};border-color:${p[m].line}"><span class="t">5G already has layers</span><span class="l" style="color:${p[m].link}">Read the post</span></div>`;
+    return radioCard('palette', p, `<h3>${p.name}</h3><div class="chips">${chips}</div><p class="voice">${p.story}</p><div class="duo">${sample('light')}${sample('dark')}</div>`);
+  }).join('');
+
+  $('types').innerHTML = TYPES.map(t => radioCard('type', t,
+    `<p class="label">${t.name}</p>
+     <p class="spec-d" style="font-family:${t.display};font-weight:${t.dw};font-stretch:${t.stretch};letter-spacing:${t.track}">Follow a ping through the layers</p>
+     <p class="spec-b" style="font-family:${t.body}">Every hop rewrites a header. By the time the reply comes back, five layers have touched it.</p>
+     <p class="spec-m" style="font-family:${t.mono}">$ ping -c 1 10.45.0.1</p>
+     <p class="voice">${t.story}</p>`)).join('');
+
+  $('rate-diag').innerHTML = rateGroup('diagram');
+  $('notes').value = state.notes;
+}
+
+function renderLive() {
+  const pal = byId(PALETTES, state.view.palette), type = byId(TYPES, state.view.type), mode = state.view.mode;
+
+  $('symbols').innerHTML = SYMBOLS.map(s => `
+    <div class="sym${state.view.symbol === s.id ? ' viewing' : ''}">
+      <p class="label">${s.name}</p>
+      <div class="stage brand" data-sym="${s.id}" role="button" tabindex="0" aria-label="Ver ${s.name} en la home" style="font-size:3.4rem">${mark(s.id)}</div>
+      <div class="sym-row">${tile(s.id, pal, type)}${tile(s.id, pal, type, true)}<span class="voice">favicon 48 y 24 px</span></div>
+      <p class="voice">${s.story}</p>
+      <div class="rate">${rateGroup(s.id)}</div>
+    </div>`).join('');
+  document.querySelectorAll('#symbols .stage').forEach(el => brandVars(el, pal, type, 'light'));
+
+  const dg = $('diag-sample'); dg.innerHTML = diagram(); brandVars(dg, pal, type, mode);
+
+  const phrase = byId(PHRASES, state.view.phrase);
+  const m = $('mock');
+  m.innerHTML = `
+    <div class="m-inner">
+      <div class="m-nav">
+        <span class="m-brand">${mark(state.view.symbol)}<span class="nm">Sergio Giménez</span></span>
+        <nav aria-label="Menú de ejemplo"><span class="on">Writing</span><span>Research</span><span>Projects</span><span>About</span></nav>
+      </div>
+      <div class="m-hero">
+        <p class="m-tag">${esc(phrase.text)}</p>
+        <p class="m-sub">Researcher in software networks at <a>i2CAT</a>, working on <a>6G-RUPA</a> and leading the Federation Manager group in ETSI OpenOP. PhD candidate at UPC; I teach Network Architecture at UPF. Between Barcelona and Teruel.</p>
+      </div>
+      <figure class="m-diag" style="margin:0">${diagram()}</figure>
+      <div class="m-sec">
+        <p class="m-h">Latest writing</p>
+        <div class="m-item"><time>2026-10-09</time><span class="t">Follow a ping through the layers</span><span class="tags">6G-RUPA · RINA · roaming</span></div>
+        <div class="m-item"><time>2026-09-25</time><span class="t">5G already has layers. It just can't change their policies</span><span class="tags">5G · IPC model · EFCP</span></div>
+        <div class="m-item"><time>2026-09-25</time><span class="t">Why the 5G core needs more memory for every new user</span><span class="tags">UPF · scalability</span></div>
+      </div>
+      <div class="m-sec">
+        <p class="m-h">Life</p>
+        <div class="m-item"><time>2026-03-29</time><span class="t">Day 10: An Unexpected Safari</span><span class="tags">Namibia travel log</span></div>
+      </div>
+      <div class="m-foot"><span>Now</span><span>CV</span><span>hi@sergiogimenez.com</span><span>Privacy</span></div>
+    </div>`;
+  brandVars(m, pal, type, mode);
+
+  $('preview-desc').textContent = `${pal.name} · ${type.name} · ${byId(SYMBOLS, state.view.symbol).name}`;
+  $('mode-light').setAttribute('aria-pressed', mode === 'light');
+  $('mode-dark').setAttribute('aria-pressed', mode === 'dark');
+  renderOut();
+}
+
+function renderOut() {
+  const name = (arr, id) => id ? byId(arr, id).name : 'sin elegir';
+  const lines = [
+    'Marca sg. · Ronda 1',
+    `Frase: ${name(PHRASES, state.pick.phrase)}`,
+    `Paleta: ${name(PALETTES, state.pick.palette)}`,
+    `Letra: ${name(TYPES, state.pick.type)}`,
+    ...SYMBOLS.map(s => `Símbolo ${s.name}: ${state.rate[s.id] || 'sin elegir'}`),
+    `Diagrama como firma: ${state.rate.diagram || 'sin elegir'}`,
+  ];
+  if (state.notes.trim()) lines.push(`Notas: ${state.notes.trim()}`);
+  $('out').textContent = lines.join('\n');
+}
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.name === 'phrase' || t.name === 'palette' || t.name === 'type') {
+    state.pick[t.name] = t.value; state.view[t.name] = t.value;
+    renderLive();
+  } else if (t.name && t.name.startsWith('rate-')) {
+    const key = t.name.slice(5);
+    state.rate[key] = t.value;
+    if (key !== 'diagram') state.view.symbol = key;
+    renderLive();
+  }
+  save();
+});
+
+$('symbols').addEventListener('click', e => {
+  const st = e.target.closest('.stage'); if (!st) return;
+  state.view.symbol = st.dataset.sym; save(); renderLive();
+});
+$('symbols').addEventListener('keydown', e => {
+  const st = e.target.closest('.stage'); if (!st || (e.key !== 'Enter' && e.key !== ' ')) return;
+  e.preventDefault(); state.view.symbol = st.dataset.sym; save(); renderLive();
+});
+$('mode-light').addEventListener('click', () => { state.view.mode = 'light'; save(); renderLive(); });
+$('mode-dark').addEventListener('click', () => { state.view.mode = 'dark'; save(); renderLive(); });
+$('notes').addEventListener('input', e => { state.notes = e.target.value; save(); renderOut(); });
+
+$('copy').addEventListener('click', () => {
+  const text = $('out').textContent;
+  const done = () => { $('status').textContent = 'Copiado. Pégalo en la conversación.'; };
+  const fallback = () => {
+    const r = document.createRange(); r.selectNodeContents($('out'));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    $('status').textContent = 'No he podido copiar solo. El texto está seleccionado: cópialo con Ctrl+C.';
+  };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+});
+
+renderStatic();
+renderLive();
+</script>
