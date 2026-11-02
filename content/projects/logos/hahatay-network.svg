@@ -1,0 +1,11 @@
+<!-- The Hahatay Network mark (a hub with radio waves linking two sites), from the
+     hahatay.network site's logo partial, with its scheme colours made explicit. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <g fill="none" stroke="#2A211A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 9.5a8.5 8.5 0 0 1 12 0M13 12a5 5 0 0 1 6 0"/>
+    <path d="M6 26L16 16L26 24"/>
+  </g>
+  <circle cx="6" cy="26" r="2.6" fill="#9A4415"/>
+  <circle cx="26" cy="24" r="2.6" fill="#9A4415"/>
+  <circle cx="16" cy="16" r="3.4" fill="#F2D13D" stroke="#7F2E00" stroke-width="1.6"/>
+</svg>

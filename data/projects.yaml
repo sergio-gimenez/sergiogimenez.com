@@ -1,0 +1,135 @@
+# Content of /projects/, rendered by layouts/projects/single.html.
+# Card sections show a logo (a file in content/projects/logos/) or, without one, a mono tile
+# with the initials. List sections show a title, a line of text and the first link.
+
+sections:
+  - title: Research and software
+    intro: The research and software that best represent what I build and maintain right now.
+    kind: cards
+    items:
+      - name: 6G-RUPA
+        logo: 6grupa.svg
+        description: A recursive user-plane architecture for 6G that replaces GTP-U tunnels with RINA layers over topological addresses.
+        role: My PhD. Design, simulation at national scale and on LEO constellations, and a Linux kernel prototype on IRATI driven by an unmodified free5GC core.
+        links:
+          - { label: Site, url: "https://6grupa.com" }
+      - name: OpenOP Federation Manager
+        logo: openop.svg
+        description: The federation layer of ETSI's Open Operator Platform, implementing GSMA's OPG.04 east-westbound API between operators.
+        role: Lead of the Federation Manager module group, main developer and technical lead (82% of the module's commits).
+        links:
+          - { label: OpenOP, url: "https://oop.etsi.org" }
+          - { label: Docs, url: "https://oop.etsi.org/documentation/" }
+          - { label: Code, url: "https://labs.etsi.org/rep/oop/" }
+      - name: LEOPath
+        logo: leopath.png
+        description: A Python simulator for analyzing routing algorithms in LEO satellite constellations.
+        role: Maintainer and lead developer at i2CAT; it produces the datasets for my LEO routing publications.
+        links:
+          - { label: GitHub, url: "https://github.com/Fundacio-i2CAT/LEOPath" }
+          - { label: PyPI, url: "https://pypi.org/project/leopath/" }
+      - name: PLMN-GraphSim
+        logo: plmn-graphsim.svg
+        description: A Julia discrete-event simulator over network graphs of national-grade mobile operators.
+        role: Developer; it produces the datasets for my mobile user-plane publications.
+        links:
+          - { label: GitHub, url: "https://github.com/Fundacio-i2CAT/PLMN-GraphSim" }
+          - { label: Docs, url: "https://docs.plmngraphsim.org" }
+      - name: AUCOOP-Mint
+        logo: aucoop.jpg
+        description: A lightweight, Windows-like Linux distribution for non-technical users on low-end refurbished laptops.
+        role: Maintainer. Deployed on the Gochas (Namibia) school network, with a Nama keyboard plugin.
+        links:
+          - { label: GitHub, url: "https://github.com/aucoop/AUCOOP-Mint" }
+          - { label: Docs, url: "https://aucoop.github.io/AUCOOP-Mint/" }
+      - name: Community Network Handbook
+        description: A field guide to building community networks from scratch.
+        role: Contributor and editor for AUCOOP's deployment documentation.
+        links:
+          - { label: GitHub, url: "https://github.com/aucoop/Community-Network-Handbook" }
+          - { label: Site, url: "https://aucoop.github.io/Community-Network-Handbook/" }
+      - name: AgentBridge
+        logo: agent-bridge.svg
+        description: A Go tool to work on projects across several AI coding subscriptions; it started as opencode-sessions, a CLI to search and reopen OpenCode sessions.
+        role: Author; I use it every day.
+        links:
+          - { label: Site, url: "https://agentbridge.sergiogimenez.com" }
+          - { label: GitHub, url: "https://github.com/sergio-gimenez/agent-bridge" }
+      - name: sergio-setup
+        description: Bootstrap scripts for my workstation.
+        role: My reproducible Linux setup for dev tools, shell, editor, keyboard and sync services.
+        links:
+          - { label: GitHub, url: "https://github.com/sergio-gimenez/sergio-setup" }
+
+  - title: Communities
+    intro: The longer-term initiatives and communities that shape a lot of the work above.
+    kind: cards
+    items:
+      - name: Hahatay Network
+        logo: hahatay-network.svg
+        description: A volunteer-driven community network in Gandiol, rural Senegal, built on OpenWrt routers and mesh links.
+        role: Technical lead since 2021. Honorable Mention in the IEEE Connecting the Unconnected Challenge 2024.
+        links:
+          - { label: Site, url: "https://hahatay.network" }
+          - { label: GitHub, url: "https://github.com/aucoop/hahatay-community-network" }
+      - name: AUCOOP
+        logo: aucoop.jpg
+        description: UPC student association for IT cooperation projects.
+        role: Involved since 2017, president since 2024. Supervised 5+ student-led projects.
+        links:
+          - { label: Site, url: "https://aucoop.upc.edu/" }
+      - name: eReuse
+        logo: ereuse.png
+        description: Open-source lifecycle management for refurbished devices, from traceability to environmental impact.
+        role: Contributor to DeviceHub (67 commits) - public device pages and the environmental-impact calculation per device and per batch.
+        links:
+          - { label: Site, url: "https://ereuse.org/" }
+          - { label: GitHub, url: "https://github.com/eReuse" }
+      - name: Labdoo
+        logo: labdoo.png
+        description: A volunteer network that brings refurbished laptops to schools in need.
+        role: Hub manager at i2CAT and AUCOOP, with projects in Senegal, Namibia and Pakistan.
+        links:
+          - { label: Site, url: "https://www.labdoo.org/en/" }
+
+  - title: Open source I use and support
+    intro: I am a strong believer in open source software, so I put a few euros every month towards projects I use almost every day and would find hard to live without.
+    kind: list
+    items:
+      - name: GrapheneOS
+        description: De-googled, privacy-friendly Android.
+        links:
+          - { label: Site, url: "https://grapheneos.org/" }
+      - name: Betterbird
+        description: My day-to-day mail client, calendar aggregator and Matrix client.
+        links:
+          - { label: Site, url: "https://www.betterbird.eu/" }
+      - name: Logseq
+        description: A privacy-first, open-source knowledge base.
+        links:
+          - { label: Site, url: "https://logseq.com/" }
+      - name: Debian
+        description: My main Linux distribution since 2019.
+        links:
+          - { label: Site, url: "https://www.debian.org/" }
+      - name: Bitwarden
+        description: My password manager of choice.
+        links:
+          - { label: Site, url: "https://bitwarden.com/" }
+      - name: OpenWISP
+        description: Open-source network management for the infrastructure I run, Hahatay included.
+        links:
+          - { label: Site, url: "https://openwisp.org/" }
+
+  - title: Off the keyboard
+    intro: I believe technology can improve the world, but it is not the only way to do so.
+    kind: list
+    items:
+      - name: Campervan conversion
+        description: Turning my 2006 Citroën Jumpy into a functional campervan for travelling.
+        links:
+          - { label: Posts, url: "/tags/camper/" }
+      - name: Winemaking
+        description: Making my own wine in El Cuervo, Teruel, from grapes grown by my family.
+        links:
+          - { label: Log, url: "https://wine.sergiogimenez.com" }

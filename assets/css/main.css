@@ -143,10 +143,29 @@ main { min-height: 60vh; }
 .days a { font-family: var(--mono); font-size: .75rem; min-width: 2rem; height: 1.8rem; display: grid; place-items: center; padding-inline: .3rem; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); text-decoration: none; font-variant-numeric: tabular-nums; }
 .days a:hover { border-color: var(--orange); color: var(--ink); }
 
+/* ---------- Projects page ---------- */
+.lede-block p { margin: 0; color: var(--muted); max-width: var(--measure); }
+.proj-section { margin-bottom: 3rem; }
+.proj-intro { margin: -0.5rem 0 1.25rem; color: var(--muted); max-width: var(--measure); font-size: .95rem; }
+.proj-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.proj-card { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem; align-items: start; padding: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+/* Logos are drawn for light grounds, so their tile stays white in both themes. */
+.proj-logo { width: 3.5rem; height: 3.5rem; display: grid; place-items: center; padding: .35rem; background: #FFFFFF; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.proj-logo img { width: 100%; height: 100%; object-fit: contain; }
+.proj-mono { background: var(--paper); font-family: var(--mono); font-weight: 600; font-size: 1rem; letter-spacing: -0.02em; color: var(--ink); }
+.proj-body { display: grid; gap: .35rem; min-width: 0; }
+.proj-body h3 { margin: 0; font-size: 1.02rem; }
+.proj-desc, .proj-role { margin: 0; font-size: .92rem; line-height: 1.5; }
+.proj-desc { color: var(--ink); }
+.proj-role { color: var(--muted); }
+.proj-links { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin: .15rem 0 0; font-family: var(--mono); font-size: .78rem; }
+.proj-links a { text-decoration: none; }
+.proj-links a:hover { text-decoration: underline; }
+
 /* ---------- Entry lists ---------- */
 .entries { list-style: none; margin: 0; padding: 0; display: grid; }
 .entries li { display: grid; gap: .3rem; padding-block: .9rem; border-bottom: 1px solid var(--line); }
-.entries a.title { color: var(--ink); font-weight: 600; font-size: 1.05rem; line-height: 1.35; text-decoration: none; }
+.entries .title { color: var(--ink); font-weight: 600; font-size: 1.05rem; line-height: 1.35; text-decoration: none; }
 .entries a.title:hover { color: var(--link); }
 .entries .summary { margin: 0; color: var(--muted); font-size: .95rem; max-width: var(--measure); }
 .list-head { padding-block: 2.5rem 1.5rem; }

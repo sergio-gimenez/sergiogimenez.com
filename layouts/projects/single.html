@@ -1,0 +1,64 @@
+{{ define "main" }}
+{{/* /projects/: the intro from content/projects/index.md, then the sections in data/projects.yaml.
+     Card sections show each project's logo on a white tile (logos are drawn for light grounds),
+     or a mono tile with its initials when there is no logo. */}}
+{{ $page := . }}
+<div class="wrap">
+  <header class="list-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="lede-block">{{ . }}</div>{{ end }}
+  </header>
+
+  {{ range hugo.Data.projects.sections }}
+    <section class="proj-section">
+      <h2 class="section-head"><span>{{ .title }}</span></h2>
+      {{ with .intro }}<p class="proj-intro">{{ . }}</p>{{ end }}
+
+      {{ if eq .kind "cards" }}
+        <ul class="proj-grid">
+          {{ range .items }}
+            <li class="proj-card">
+              {{ $logo := "" }}
+              {{ with .logo }}{{ $logo = $page.Resources.Get (printf "logos/%s" .) }}{{ end }}
+              {{ if $logo }}
+                {{ $src := $logo }}
+                {{ if ne $logo.MediaType.SubType "svg" }}{{ $src = $logo.Fit "224x224 webp q85" }}{{ end }}
+                <span class="proj-logo"><img src="{{ $src.RelPermalink }}" alt="" loading="lazy"></span>
+              {{ else }}
+                {{ $words := split (replace .name "-" " ") " " }}
+                {{ $initials := substr (index $words 0) 0 1 }}
+                {{ if gt (len $words) 1 }}{{ $initials = printf "%s%s" $initials (substr (index $words 1) 0 1) }}{{ else }}{{ $initials = substr .name 0 2 }}{{ end }}
+                <span class="proj-logo proj-mono" aria-hidden="true">{{ upper $initials }}</span>
+              {{ end }}
+              <div class="proj-body">
+                <h3>{{ .name }}</h3>
+                <p class="proj-desc">{{ .description | markdownify }}</p>
+                {{ with .role }}<p class="proj-role">{{ . | markdownify }}</p>{{ end }}
+                {{ with .links }}
+                  <p class="proj-links">
+                    {{ range . }}<a href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} rel="noopener"{{ end }}>{{ .label }}</a>{{ end }}
+                  </p>
+                {{ end }}
+              </div>
+            </li>
+          {{ end }}
+        </ul>
+      {{ else }}
+        <ul class="entries">
+          {{ range .items }}
+            {{ $item := . }}
+            <li>
+              {{ with index (.links | default slice) 0 }}
+                <a class="title" href="{{ .url }}">{{ $item.name }}</a>
+              {{ else }}
+                <span class="title">{{ $item.name }}</span>
+              {{ end }}
+              <p class="summary">{{ .description | markdownify }}</p>
+            </li>
+          {{ end }}
+        </ul>
+      {{ end }}
+    </section>
+  {{ end }}
+</div>
+{{ end }}
