@@ -1,0 +1,17 @@
+# Trips: series that read as travel logs. The home and category feeds collapse each trip into
+# one entry, and the log header takes place and coordinates from here unless a post sets its own
+# `place`, `country` or `coords`. Day N = series_order + dayOffset. See brand/README.md.
+
+["Senegal Travel Blog 2025"]
+title = "Senegal 2025"
+place = "Gandiol"
+country = "SN"
+coords = "15.93°N 16.50°W"
+dayOffset = -2   # series_order 1 is "Day -1"
+
+["Namibia Travel Blog 2026"]
+title = "Namibia 2026"
+place = "Gochas"
+country = "NA"
+coords = "24.86°S 18.81°E"
+dayOffset = 0

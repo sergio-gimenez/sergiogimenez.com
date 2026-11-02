@@ -1,12 +1,26 @@
 {{/*
   The mono line that opens every log entry (brand/README.md, "Log header").
-  Phase 1: date and main tag. Travel entries gain Day N, place and coordinates once the
-  front matter fields (day, place, country, coords) are filled in.
+    travel   2026-03-26 · Day 7 · Gochas, NA · 24.86°S 18.81°E
+    article  2026-10-09 · 6G-RUPA
+  Travel fields come from data/trips.toml; a post's own day/place/country/coords win.
 */}}
+{{ $trip := partial "trip.html" . }}
+{{/* Day is kept as a string so "Day 0" survives (0 is falsy in templates). */}}
+{{ $day := "" }}
+{{ if isset .Params "day" }}{{ $day = string .Params.day }}{{ end }}
+{{ $place := .Params.place }}
+{{ $country := .Params.country }}
+{{ $coords := .Params.coords }}
+{{ with $trip }}
+  {{ if and (eq $day "") $.Params.series_order }}{{ $day = string (add $.Params.series_order .dayOffset) }}{{ end }}
+  {{ $place = $place | default .place }}
+  {{ $country = $country | default .country }}
+  {{ $coords = $coords | default .coords }}
+{{ end }}
 <p class="log-header">
   <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-  {{- with .Params.day }} · <b>Day {{ . }}</b>{{ end }}
-  {{- with .Params.place }} · {{ . }}{{ with $.Params.country }}, {{ . }}{{ end }}{{ end }}
-  {{- with .Params.coords }} · {{ . }}{{ end }}
-  {{- if not .Params.day }}{{ with index (.Params.tags | default slice) 0 }} · <b>{{ . }}</b>{{ end }}{{ end }}
+  {{- if ne $day "" }} · <b>Day {{ $day }}</b>{{ end }}
+  {{- with $place }} · {{ . }}{{ with $country }}, {{ . }}{{ end }}{{ end }}
+  {{- with $coords }} · {{ . }}{{ end }}
+  {{- if not $trip }}{{ with index (.Params.tags | default slice) 0 }} · <b>{{ . }}</b>{{ end }}{{ end }}
 </p>

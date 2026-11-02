@@ -1,0 +1,13 @@
+{{/*
+  Returns the trip a page belongs to (from data/trips.toml), or false.
+  Result: the trip's fields plus "series" (the series name) and "term" (the series page).
+  Usage: {{ with partial "trip.html" . }}…{{ end }}
+*/}}
+{{ $trip := false }}
+{{ with index (.Params.series | default slice) 0 }}
+  {{ $series := . }}
+  {{ with index hugo.Data.trips $series }}
+    {{ $trip = merge . (dict "series" $series "term" (site.GetPage (printf "/series/%s" ($series | urlize)))) }}
+  {{ end }}
+{{ end }}
+{{ return $trip }}

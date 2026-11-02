@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{/* A series page. Trips (data/trips.toml) get a travel-log header, a strip of days and
+     photo cards in day order; other series get a plain list in order. */}}
+{{ $pages := sort .Pages "Params.series_order" }}
+{{ $trip := false }}
+{{ with index $pages 0 }}{{ $trip = partial "trip.html" . }}{{ end }}
+<div class="wrap">
+  {{ if $trip }}
+    {{ $first := index $pages 0 }}
+    {{ $last := index $pages (sub (len $pages) 1) }}
+    <header class="list-head">
+      <p class="log-header">
+        <time datetime="{{ $first.Date.Format "2006-01-02" }}">{{ $first.Date.Format "2006-01-02" }}</time> → <time datetime="{{ $last.Date.Format "2006-01-02" }}">{{ $last.Date.Format "2006-01-02" }}</time>
+        · <b>{{ len $pages }} days</b> · {{ $trip.place }}, {{ $trip.country }} · {{ $trip.coords }}
+      </p>
+      <h1>{{ $trip.title }} · travel log</h1>
+      {{ with .Params.description }}<p>{{ . | markdownify }}</p>{{ end }}
+      <nav class="days" aria-label="Days">
+        {{ range $pages }}
+          {{ $day := add .Params.series_order $trip.dayOffset }}
+          <a href="{{ .RelPermalink }}" title="{{ .Title }}">{{ $day }}</a>
+        {{ end }}
+      </nav>
+    </header>
+    <ul class="feed">
+      {{ range $pages }}
+        <li class="entry">
+          <a class="visual" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "entry-visual.html" . }}</a>
+          {{ partial "log-header.html" . }}
+          <a class="title" href="{{ .RelPermalink }}">{{ .Title | emojify }}</a>
+        </li>
+      {{ end }}
+    </ul>
+  {{ else }}
+    <header class="list-head">
+      <h1>{{ .Title }}</h1>
+      <p class="log-header">{{ len $pages }} parts</p>
+    </header>
+    {{ partial "entry-list.html" $pages }}
+  {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,17 @@
+{{/*
+  Pares thumbnail for entries without a photo: four traces in the T568B pair colours crossing
+  the card, with the entry's main tag. Bend positions come from a hash of the title, so each
+  post gets its own routing and the same post always gets the same one. Context: a page.
+*/}}
+{{ $seed := hash.FNV32a .Title }}
+{{ $tag := index (.Params.tags | default (slice "notes")) 0 }}
+<svg class="pares" viewBox="0 0 320 200" role="img" aria-label="{{ $tag }}">
+  <rect width="320" height="200" class="pares-bg"/>
+  <text x="18" y="34" class="pares-tag">{{ $tag }}</text>
+  {{ range $i, $c := slice "orange" "green" "blue" "brown" }}
+    {{ $y := add 118 (mul $i 13) }}
+    {{ $x := add 90 (mod (div $seed (add 1 (mul $i 97))) 150) }}
+    {{ $drop := cond (eq (mod (add $seed $i) 2) 0) 9 -9 }}
+    <path d="M0 {{ $y }} H{{ $x }} l13 {{ $drop }} H320" class="pares-{{ $c }}"/>
+  {{ end }}
+</svg>

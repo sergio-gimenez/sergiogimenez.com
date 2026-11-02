@@ -17,10 +17,8 @@
     </ul>
   </section>
 
-  {{/* Phase 1: a plain list. Phase 2 turns this into the log with photos, pares thumbnails
-       and trips collapsed into one series entry. */}}
   {{ $posts := where site.RegularPages "Section" "in" site.Params.mainSections }}
-  <h2 class="section-head"><span>Log</span><a href="{{ "posts/" | relURL }}">all entries →</a></h2>
-  {{ partial "entry-list.html" (first (site.Params.homeEntries | default 12) $posts) }}
+  <h2 class="section-head"><span>Log</span><a href="{{ "posts/" | relURL }}">all {{ len $posts }} entries →</a></h2>
+  {{ partial "log-feed.html" (dict "pages" $posts "limit" (site.Params.homeEntries | default 12)) }}
 </div>
 {{ end }}

@@ -116,6 +116,32 @@ main { min-height: 60vh; }
 .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: .5rem; margin: 0 0 1.25rem; }
 .section-head a { text-transform: none; letter-spacing: 0; text-decoration: none; }
 
+/* ---------- Log feed (cards) ---------- */
+.feed { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.entry { display: grid; gap: .45rem; align-content: start; min-width: 0; }
+.entry .visual { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); margin-bottom: .2rem; }
+.entry .visual img, .entry .visual svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.entry .visual img { transition: transform .3s ease; }
+.entry:hover .visual img { transform: scale(1.02); }
+.entry a.title { color: var(--ink); font-weight: 600; font-size: 1.02rem; line-height: 1.35; text-decoration: none; }
+.entry a.title:hover { color: var(--link); }
+.entry .summary { margin: 0; color: var(--muted); font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) { .entry .visual img { transition: none; } .entry:hover .visual img { transform: none; } }
+
+/* Pares graphic: four traces in the T568B pair colours */
+.pares-bg { fill: var(--surface); }
+.pares-tag { fill: var(--link); font-family: var(--mono); font-size: 11px; }
+.pares path { fill: none; stroke-width: 4; stroke-linejoin: round; }
+.pares-orange { stroke: var(--orange); }
+.pares-green { stroke: var(--green); }
+.pares-blue { stroke: var(--blue); }
+.pares-brown { stroke: var(--brown); }
+
+/* Strip of days on a trip page */
+.days { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: 1.1rem; }
+.days a { font-family: var(--mono); font-size: .75rem; min-width: 2rem; height: 1.8rem; display: grid; place-items: center; padding-inline: .3rem; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); text-decoration: none; font-variant-numeric: tabular-nums; }
+.days a:hover { border-color: var(--orange); color: var(--ink); }
+
 /* ---------- Entry lists ---------- */
 .entries { list-style: none; margin: 0; padding: 0; display: grid; }
 .entries li { display: grid; gap: .3rem; padding-block: .9rem; border-bottom: 1px solid var(--line); }

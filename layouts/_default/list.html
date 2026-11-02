@@ -12,7 +12,11 @@
         <li><a class="title" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a><p class="log-header">{{ len .Pages }} entries</p></li>
       {{ end }}
     </ul>
+  {{ else if eq .Kind "term" }}
+    {{/* Category and tag pages read as the log: cards, trips collapsed. */}}
+    {{ partial "log-feed.html" (dict "pages" .Pages) }}
   {{ else }}
+    {{/* Section pages (/posts/) are the full archive: every entry, by year. */}}
     {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
     {{ range .RegularPagesRecursive.GroupByDate "2006" }}
       <h2 class="year">{{ .Key }}</h2>

@@ -1,0 +1,9 @@
+{{/* Card visual: the page's featured/cover/thumbnail image at 16:10, or the pares graphic. Context: a page. */}}
+{{ $images := .Resources.ByType "image" }}
+{{ $img := or ($images.GetMatch "*featured*") ($images.GetMatch "*cover*") ($images.GetMatch "*thumbnail*") }}
+{{ if and $img (ne $img.MediaType.SubType "svg") }}
+  {{ $thumb := $img.Fill "640x400 webp q75 Smart" }}
+  <img src="{{ $thumb.RelPermalink }}" width="640" height="400" alt="" loading="lazy">
+{{ else }}
+  {{ partial "pares.html" . }}
+{{ end }}
