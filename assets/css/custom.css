@@ -71,16 +71,20 @@
     --cv-text: var(--ink);
 }
 
+/* Links: a quiet dotted underline on screen so they read as links; none on paper. */
 .cv-page a {
     color: inherit;
-    text-decoration: none;
+    text-decoration: underline dotted;
+    text-decoration-color: var(--secondary-text-color);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
 }
 
 .cv-page a:hover,
 .cv-page a:focus-visible {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.14em;
+    color: var(--primary);
+    text-decoration-style: solid;
+    text-decoration-color: currentColor;
 }
 
 .cv-actions {
@@ -236,6 +240,13 @@
     padding-left: 1.1rem;
 }
 
+/* "Earlier at …": a previous role at the same employer, shown as one line under the bullets. */
+.cv-job ul + p {
+    margin: 0.45rem 0 0;
+    font-size: 0.9rem;
+    color: var(--secondary-text-color);
+}
+
 .cv-job li {
     margin: 0.25rem 0;
     font-size: 0.9rem;
@@ -262,7 +273,7 @@
     line-height: 1.35;
 }
 
-@media (max-width: 800px) {
+@media screen and (max-width: 800px) {
     .cv-shell {
         padding-top: 0.75rem;
     }
@@ -316,6 +327,10 @@
         background: none;
         border: 0;
         padding: 0;
+    }
+
+    .cv-page a {
+        text-decoration: none;
     }
 
     .cv-actions {
