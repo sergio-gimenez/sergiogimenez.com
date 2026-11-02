@@ -23,7 +23,7 @@
             <time datetime="{{ $first.Date.Format "2006-01-02" }}">{{ $first.Date.Format "2006-01-02" }}</time> → <time datetime="{{ $last.Date.Format "2006-01-02" }}">{{ $last.Date.Format "2006-01-02" }}</time>
             · <b>{{ len $days }} days</b> · {{ $trip.place }}, {{ $trip.country }}
           </p>
-          <a class="title" href="{{ .RelPermalink }}">{{ $trip.title }} · travel log</a>
+          <a class="title" href="{{ .RelPermalink }}">{{ $trip.title }}</a>
           <p class="summary">Latest: {{ $last.Title | emojify }}</p>
         </li>
       {{ end }}

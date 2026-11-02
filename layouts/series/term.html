@@ -13,7 +13,7 @@
         <time datetime="{{ $first.Date.Format "2006-01-02" }}">{{ $first.Date.Format "2006-01-02" }}</time> → <time datetime="{{ $last.Date.Format "2006-01-02" }}">{{ $last.Date.Format "2006-01-02" }}</time>
         · <b>{{ len $pages }} days</b> · {{ $trip.place }}, {{ $trip.country }} · {{ $trip.coords }}
       </p>
-      <h1>{{ $trip.title }} · travel log</h1>
+      <h1>{{ $trip.title }}</h1>
       {{ with .Params.description }}<p>{{ . | markdownify }}</p>{{ end }}
       <nav class="days" aria-label="Days">
         {{ range $pages }}
