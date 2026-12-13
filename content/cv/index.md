@@ -29,7 +29,7 @@ layoutBackgroundHeaderSpace: false
 
 ## Profile
 
-Software and infrastructure engineer with 6+ years building APIs, Kubernetes services, and Linux networking software, and running the infrastructure underneath. Tech lead of ETSI OpenOP's Federation Manager, core developer of GÉANT's Containerlab-as-a-Service, and operator of community networks in Senegal and Namibia. Happiest where backend engineering, networking, and systems meet.
+Software and infrastructure engineer with 6+ years building APIs, Kubernetes services, and Linux networking software, and running the infrastructure underneath. Tech lead of ETSI OpenOP's Federation Manager and core developer of GÉANT's Containerlab-as-a-Service. I also make technology accessible to people with few resources or little technical expertise: community networks in Senegal and Namibia, an easy-to-use Linux desktop for refurbished laptops, and contributions to open-source software for computer refurbishers.
 
 ## Core Skills
 
