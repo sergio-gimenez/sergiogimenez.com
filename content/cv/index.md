@@ -37,18 +37,18 @@ Languages
 : Python, Go, C, Julia, P4
 
 Infrastructure
-: Linux, Kubernetes, Docker, Helm, Ansible, CI/CD, Prometheus, Kafka, Proxmox, QEMU/KVM
+: Linux, Kubernetes, Docker, Helm, Ansible, CI/CD, Prometheus, Kafka, Proxmox, QEMU/KVM, NATS, LXC, OpenStack
 
 Networking
-: TCP/IP, Linux networking, VPN, OpenWrt, mesh, SDN, network virtualization, 5G/6G
+: RINA, 5G, TCP/IP, Linux networking, OpenWrt, mesh, SDN, network virtualization
 
 ## Experience
 
 {{< job title="Software & Infrastructure Engineer, Network Systems" org="[i2CAT Foundation](https://i2cat.net) · Barcelona, Spain" date="2020 – Present" >}}
-- Tech lead and main developer (82% of commits) of [ETSI OpenOP](https://oop.etsi.org)'s Federation Manager across 31 organizations: built the GSMA OPG.04 REST API (43 endpoints, 389 automated tests) and its deployment automation (Python, Ansible).
+- Built [GUPF](https://gupf.6grupa.com), a Linux 6.12 kernel user plane (120 patches, C and Go) driven over PFCP by unmodified free5GC and Open5GS cores: 7.0 Gb/s in software, 0 of 66.6 M datagrams lost across 160 handovers, with a reproducible Docker + KVM build and automated VM test harness.
+- Tech lead and main developer (82% of commits) of [ETSI OpenOP](https://oop.etsi.org)'s Federation Manager across 31 organizations: built the GSMA-standard API that lets operators run applications on each other's infrastructure (43 endpoints, 389 automated tests) and its deployment automation (Python, Ansible).
 - Core developer of GÉANT's Containerlab-as-a-Service: browser-based, multi-user network lab platform on Kubernetes and Clabernetes, rolling out to GÉANT's European member networks.
 - Built a Kubernetes monitoring and alerting platform (Prometheus, Alertmanager, Kafka, Helm) and added an AI agent (LangGraph) that investigates alerts and cites its evidence.
-- Built [GUPF](https://gupf.6grupa.com), a Linux 6.12 kernel user plane (120 patches, C and Go) driven over PFCP by unmodified free5GC and Open5GS cores: 7.0 Gb/s in software, 0 of 66.6 M datagrams lost across 160 handovers, with a reproducible Docker + KVM build and automated VM test harness.
 
 *Earlier at i2CAT:* **Research Engineer Intern** · 2019 – 2020. Built a P4 data-plane prototype of RINA data transfer and control elements.
 {{< /job >}}
@@ -60,9 +60,7 @@ Networking
 ## Field Operations & Community
 
 {{< job title="Technical Lead, Hahatay Network" org="[Hahatay](https://hahatay.network) · Gandiol, Senegal / Remote" date="2021 – Present" >}}
-- Lead operations for a rural community network of ~40 OpenWrt mesh routers and 40 laptops running AUCOOP-Mint, serving ~50 users per day.
-- Run remote management, monitoring (OpenWISP, Zabbix), VPN access, router firmware, provisioning workflows, and NetJSON templates; led the [2025 field deployment](/series/senegal-travel-blog-2025/) mentoring students on site.
-- [Honorable Mention](https://ctu.ieee.org/challenge/2024-ctu-challenge-winners/), IEEE Connecting the Unconnected Challenge 2024; [presented at Giga Barcelona](/posts/2025/giga-barcelona/) in 2025 at the invitation of UNICEF and ITU.
+- Lead operations for a [rural community network](https://hahatay.network) of ~40 OpenWrt mesh routers and 40 laptops running AUCOOP-Mint, serving ~50 users per day.
 {{< /job >}}
 
 {{< job title="Technical Lead, Gochas School Network" org="[AUCOOP](https://aucoop.upc.edu) · Gochas, Namibia" date="Mar 2026" >}}
@@ -81,7 +79,7 @@ Contributor (67 commits) to eReuse's production device-reuse inventory: public d
 
 ### [AUCOOP-Mint](https://github.com/aucoop/AUCOOP-Mint)
 
-Lightweight, Windows-like Linux distribution for non-technical users on low-end refurbished hardware, running on 50+ laptops across [AUCOOP](https://aucoop.upc.edu)'s deployments.
+Turns a fresh install of Linux Mint (based on Ubuntu) into a lightweight, Windows-like desktop for non-technical users on low-end refurbished hardware. Runs on 50+ laptops across [AUCOOP](https://aucoop.upc.edu)'s deployments.
 
 ### [LEOPath](https://github.com/Fundacio-i2CAT/LEOPath)
 
@@ -96,13 +94,14 @@ Built, and use daily, a Go tool to work on projects across several AI coding sub
 ## Education & Research
 
 - **PhD Candidate, Computer Systems Networking and Telecommunications**
-  Universitat Politècnica de Catalunya · 2024 – 2027 expected (thesis writing) · visiting researcher at Boston University ([Fall 2025](/posts/2025/research-stay-at-bu/))
+  Universitat Politècnica de Catalunya · 2024 – 2027 expected (thesis writing) · visiting researcher at Boston University ([Fall 2025](/posts/2025/research-stay-at-bu/))\
+  Thesis: [6G-RUPA](https://6grupa.com), a recursive networking approach for 6G
 - **MSc, Advanced Telecommunication Technologies**
   Universitat Politècnica de Catalunya · 2020 – 2022
 - **BSc, Computer Systems Networking and Telecommunications**
   Universitat Politècnica de Catalunya · 2015 – 2020 · thesis at Aristotle University of Thessaloniki (2020)
-
-First author of 4 peer-reviewed papers and co-author on 10+ more (IEEE, EuCNC, MDPI) covering mobile network architectures, SDN/P4, and LEO satellite routing. [Full publication list](/research/) · [Google Scholar](https://scholar.google.com/citations?user=o9sbhDUAAAAJ&hl=en)
+- **Publications**
+  First author of 4 peer-reviewed papers (plus 1 under review) and co-author on 10+ more (IEEE, EuCNC, MDPI) covering mobile network architectures, SDN/P4, and LEO satellite routing. [Full publication list](/research/) · [Google Scholar](https://scholar.google.com/citations?user=o9sbhDUAAAAJ&hl=en)
 
 ## Interests
 

@@ -486,6 +486,7 @@
     }
 
     li,
+    .cv-job,
     .cv-section > h3,
     .cv-section > h3 + p {
         break-inside: avoid;
