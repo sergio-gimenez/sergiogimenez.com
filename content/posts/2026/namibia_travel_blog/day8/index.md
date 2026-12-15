@@ -2,7 +2,7 @@
 title: "Day 8: Solving Problems and Making New Friends"
 date: 2026-03-27
 categories:
-  - "updates"
+  - "articles"
 tags:
   - "namibia travel blog"
 authors:

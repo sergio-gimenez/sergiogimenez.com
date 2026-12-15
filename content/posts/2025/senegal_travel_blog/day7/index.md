@@ -2,7 +2,7 @@
 title: "Day 7: A Calm Saturday in Senegal"  
 date: 2025-01-25
 categories:  
-  - "updates"  
+  - "articles"  
 tags:  
   - "senegal travel blog"  
 authors:  

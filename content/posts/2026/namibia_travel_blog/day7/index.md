@@ -2,7 +2,7 @@
 title: "Day 7: Kudu for Lunch and a Sunset on the \"Beer Dune\""
 date: 2026-03-26
 categories:
-  - "updates"
+  - "articles"
 tags:
   - "namibia travel blog"
 authors:

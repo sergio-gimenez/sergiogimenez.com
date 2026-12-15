@@ -2,7 +2,7 @@
 title: "Day 1: Travelling to Gochas"
 date: 2026-03-20
 categories:
-  - "updates"
+  - "articles"
 tags:
   - "namibia travel blog"
 authors:

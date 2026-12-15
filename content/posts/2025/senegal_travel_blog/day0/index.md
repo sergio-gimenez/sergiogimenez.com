@@ -2,7 +2,7 @@
 title: "Day 0: Travel's Day"
 date: 2025-01-18
 categories: 
-  - "updates"
+  - "articles"
 tags:
   - "senegal travel blog"
 authors:

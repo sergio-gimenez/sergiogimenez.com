@@ -2,7 +2,7 @@
 title: "Day 10: An Unexpected Safari"
 date: 2026-03-29
 categories:
-  - "updates"
+  - "articles"
 tags:
   - "namibia travel blog"
 authors:

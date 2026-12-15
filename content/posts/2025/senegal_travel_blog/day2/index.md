@@ -2,7 +2,7 @@
 title: "Day 2: Networks, Teamwork and Sunsets in Gandiol"
 date: 2025-01-20
 categories: 
-  - "updates"
+  - "articles"
 tags:
   - "senegal travel blog"
 authors:

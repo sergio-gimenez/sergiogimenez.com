@@ -2,7 +2,7 @@
 title: "Day 20: Relax, Guen'dar and a new Rack"  
 date: 2025-02-07
 categories:  
-  - "updates"  
+  - "articles"  
 tags:  
   - "senegal travel blog"  
 authors:  

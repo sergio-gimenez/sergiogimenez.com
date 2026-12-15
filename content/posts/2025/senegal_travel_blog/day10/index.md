@@ -2,7 +2,7 @@
 title: "Day 10: Recovering Defaratt, Progress with OpenWisp, Heat and Sunsets"
 date: 2025-01-28
 categories:  
-  - "updates"  
+  - "articles"  
 tags:  
   - "senegal travel blog"  
 authors:  

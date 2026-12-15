@@ -2,7 +2,7 @@
 title: "Día 13: Waxtu bu baax, Pablo!"
 date: 2025-01-31
 categories: 
-  - "updates"
+  - "articles"
 tags:
   - "senegal travel blog"
 authors:

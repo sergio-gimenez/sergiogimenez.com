@@ -13,7 +13,14 @@
       {{ end }}
     </ul>
   {{ else if eq .Kind "term" }}
-    {{/* Category and tag pages read as the log: cards, trips collapsed. */}}
+    {{/* Category and tag pages read as the log: cards, trips collapsed. Articles adds a kind filter. */}}
+    {{ if .Params.filter }}
+      <div class="filter" role="group" aria-label="Show" data-filter hidden>
+        <button type="button" data-kind="" aria-pressed="true">All</button>
+        <button type="button" data-kind="technical" aria-pressed="false">Technical</button>
+        <button type="button" data-kind="travel" aria-pressed="false">Travel</button>
+      </div>
+    {{ end }}
     {{ partial "log-feed.html" (dict "pages" .Pages) }}
   {{ else }}
     {{/* Section pages (/posts/) are the full archive: every entry, by year. */}}

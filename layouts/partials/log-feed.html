@@ -1,6 +1,8 @@
 {{/*
   The log as cards. Each trip (data/trips.toml) appears once, at the date of its latest day,
   linking to its series page; everything else is one card per page.
+  Each card carries data-kind for the filter on the Articles page: travel for trips, otherwise the
+  post's `kind` (default technical).
   Usage: {{ partial "log-feed.html" (dict "pages" $pages "limit" 12) }}  (limit 0 = all)
 */}}
 {{ $limit := .limit | default 0 }}
@@ -17,7 +19,7 @@
         {{ $days := sort .Pages "Params.series_order" }}
         {{ $first := index $days 0 }}
         {{ $last := index $days (sub (len $days) 1) }}
-        <li class="entry">
+        <li class="entry" data-kind="travel">
           <a class="visual" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "entry-visual.html" $last }}</a>
           <p class="log-header">
             <time datetime="{{ $first.Date.Format "2006-01-02" }}">{{ $first.Date.Format "2006-01-02" }}</time> → <time datetime="{{ $last.Date.Format "2006-01-02" }}">{{ $last.Date.Format "2006-01-02" }}</time>
@@ -28,7 +30,7 @@
         </li>
       {{ end }}
     {{ else }}
-      <li class="entry">
+      <li class="entry" data-kind="{{ .Params.kind | default "technical" }}">
         <a class="visual" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "entry-visual.html" . }}</a>
         {{ partial "log-header.html" . }}
         <a class="title" href="{{ .RelPermalink }}">{{ .Title | emojify }}</a>

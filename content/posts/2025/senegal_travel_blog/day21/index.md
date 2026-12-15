@@ -2,7 +2,7 @@
 title: "Day 21: Ba benen Yoon"  
 date: 2025-02-08  
 categories:  
-  - "updates"  
+  - "articles"  
 tags:  
   - "senegal travel blog"  
 authors:  

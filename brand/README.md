@@ -14,15 +14,17 @@ changing the name, not the visual system.
 
 The site is a log. Every entry, technical or personal, is a line in it, and there are two kinds:
 
-- **Articles:** evergreen longform (category `articles`).
-- **News:** life updates, including the day-by-day trip logs (category `updates`).
+- **Articles:** evergreen longform and the day-by-day travel blogs (category `articles`). The
+  Articles page filters them by kind: All, Technical, Travel. Trip days are Travel; any other post
+  is Technical unless its front matter sets `kind: "travel"`.
+- **News:** life updates: research stays, prizes, project milestones (category `updates`).
 
 ```mermaid
 flowchart LR
     log["sg. log"] --> articles["Articles<br/>evergreen longform"]
-    log --> news["News<br/>life updates: trips, research stays, prizes"]
-    articles -- "visual: featured image or pares" --> entry["log entry<br/>header + title + visual"]
-    news -- "visual: photo; a trip collapses into one card" --> entry
+    log --> news["News<br/>life updates: research stays, prizes"]
+    articles -- "visual: featured image or pares; a trip collapses into one card" --> entry["log entry<br/>header + title + visual"]
+    news -- "visual: photo" --> entry
 ```
 
 ### Motto
@@ -138,7 +140,7 @@ flowchart TB
 - Custom Hugo theme in `layouts/` (Blowfish removed). Search is Pagefind, built in CI after Hugo.
 - Navigation reads `Articles / News / Projects / About / CV`, plus `search` and the theme toggle.
   The CV is the one exception to four entries: the site is also a professional card. There is no
-  travel category: trip logs are News.
+  travel category: trip logs are Articles, under the Travel filter.
 - `/posts/` is the full archive by year; the home, Articles and News pages are the card log.
 
 ## Open

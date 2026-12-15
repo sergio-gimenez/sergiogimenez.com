@@ -2,7 +2,7 @@
 title: "Day 15: Second Day in Dakar. Cervantes: Genius or a Lucky Monkey?"  
 date: 2025-02-02
 categories:  
-  - "updates"  
+  - "articles"  
 tags:  
   - "senegal travel blog"  
 authors:  

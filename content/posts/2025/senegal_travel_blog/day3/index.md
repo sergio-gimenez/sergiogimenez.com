@@ -2,7 +2,7 @@
 title: "Day 3: Diagnosing and Solving Network Issues"
 date: 2025-01-21
 categories: 
-  - "updates"
+  - "articles"
 tags:
   - "senegal travel blog"
 authors:

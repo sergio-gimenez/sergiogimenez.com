@@ -2,7 +2,7 @@
 title: "Day 5: Work in Sunukeur, Exploring Saint-Louis, and an Improvised Concert"  
 date: 2025-01-23  
 categories:  
-  - "updates"  
+  - "articles"  
 tags:  
   - "senegal travel blog"  
 authors:  

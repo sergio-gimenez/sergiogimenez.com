@@ -2,7 +2,7 @@
 title: "Day 3: Getting to Know the Gochas Community"
 date: 2026-03-22
 categories:
-  - "updates"
+  - "articles"
 tags:
   - "namibia travel blog"
 authors:

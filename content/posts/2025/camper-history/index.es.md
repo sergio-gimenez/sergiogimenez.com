@@ -3,6 +3,7 @@ title: "No hace falta una furgo de Instagram para disfrutar de la libertad de vi
 showTableOfContents: true
 date: 2025-08-27
 lastmod: 2025-08-27
+kind: "travel"
 categories:
     - "articles"
 tags:

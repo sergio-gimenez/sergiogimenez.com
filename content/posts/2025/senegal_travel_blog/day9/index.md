@@ -2,7 +2,7 @@
 title: "Day 9: A Monday of Challenges and Learning in Senegal"  
 date: 2025-01-27
 categories:  
-  - "updates"  
+  - "articles"  
 tags:  
   - "senegal travel blog"  
 authors:  

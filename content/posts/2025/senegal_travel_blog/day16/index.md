@@ -2,7 +2,7 @@
 title: "Day 16: Back to Gandiol and Intense Workday"
 date: 2025-02-03
 categories:  
-  - "updates"  
+  - "articles"  
 tags:  
   - "senegal travel blog"  
 authors:  

@@ -2,7 +2,7 @@
 title: "Day 5: Full Steam Ahead"
 date: 2026-03-24
 categories:
-  - "updates"
+  - "articles"
 tags:
   - "namibia travel blog"
 authors:

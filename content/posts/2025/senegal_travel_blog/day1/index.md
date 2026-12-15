@@ -2,7 +2,7 @@
 title: "Day 1: Setting project goals"
 date: 2025-01-19
 categories: 
-  - "updates"
+  - "articles"
 tags:
   - "senegal travel blog"
 authors:

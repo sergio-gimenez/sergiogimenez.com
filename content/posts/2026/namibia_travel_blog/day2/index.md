@@ -2,7 +2,7 @@
 title: "Day 2: Arriving in Windhoek and the Drive to Gochas"
 date: 2026-03-21
 categories:
-  - "updates"
+  - "articles"
 tags:
   - "namibia travel blog"
 authors:

@@ -1,4 +1,4 @@
 ---
 title: "News"
-description: "Life updates: trips to community-network deployments, research stays, prizes and what changes along the way."
+description: "Life updates: research stays, prizes, project milestones and what changes along the way."
 ---

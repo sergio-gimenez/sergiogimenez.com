@@ -2,7 +2,7 @@
 title: "Day 9: A Quiet Weekend in Gochas"
 date: 2026-03-28
 categories:
-  - "updates"
+  - "articles"
 tags:
   - "namibia travel blog"
 authors:

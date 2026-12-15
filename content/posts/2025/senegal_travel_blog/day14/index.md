@@ -2,7 +2,7 @@
 title: "Day 14: Travel to Dakar"  
 date: 2025-02-01
 categories:  
-  - "updates"  
+  - "articles"  
 tags:  
   - "senegal travel blog"  
 authors:  

@@ -2,7 +2,7 @@
 title: "Day 11: Technical Advances and New Stories in Saint Louis"
 date: 2025-01-29
 categories:
-  - "updates"
+  - "articles"
 tags:
   - "senegal travel blog"
 authors:

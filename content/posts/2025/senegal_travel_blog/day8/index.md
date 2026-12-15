@@ -2,7 +2,7 @@
 title: "Day 8: Work in Sunukeur, Zebrabar, and Night Football"
 date: 2025-01-26
 categories:
-  - "updates"
+  - "articles"
 tags:
   - "senegal travel blog"
 authors:

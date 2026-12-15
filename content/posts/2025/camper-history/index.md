@@ -3,6 +3,7 @@ title: "You Don't Need an Instagram Van to Enjoy the Freedom of Van Life"
 showTableOfContents: true
 date: 2025-08-27
 lastmod: 2025-08-27
+kind: "travel"
 categories:
     - "articles"
 authors: 

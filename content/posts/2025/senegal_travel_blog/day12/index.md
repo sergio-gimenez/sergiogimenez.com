@@ -2,7 +2,7 @@
 title: "Day 12: The mistery of the non working ethernet"  
 date: 2025-01-30
 categories:  
-  - "updates"  
+  - "articles"  
 tags:  
   - "senegal travel blog"  
 authors:  

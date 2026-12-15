@@ -2,7 +2,7 @@
 title: "Day 6: First Results and Unexpected Friends"
 date: 2026-03-25
 categories:
-  - "updates"
+  - "articles"
 tags:
   - "namibia travel blog"
 authors:

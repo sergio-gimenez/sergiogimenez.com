@@ -2,7 +2,7 @@
 title: "Day 4: Fixing Aminata, Progress with OpenWISP, Zabbix, and Slam Concert"
 date: 2025-01-22
 categories: 
-  - "updates"
+  - "articles"
 tags:
   - "senegal travel blog"
 authors:

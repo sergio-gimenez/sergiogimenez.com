@@ -2,7 +2,7 @@
 title: "Day 17: Network Improvements in Saint-Louis and Final OpenWISP Setup"
 date: 2025-02-04
 categories:
-  - "updates"
+  - "articles"
 tags:
   - "senegal travel blog"
 authors:

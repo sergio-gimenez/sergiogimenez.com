@@ -2,7 +2,7 @@
 title: "Day 18: Final OpenWISP Tests, Antenna Configuration, and Football Match in Sunukeur"  
 date: 2025-02-05  
 categories:  
-  - "updates"  
+  - "articles"  
 tags:  
   - "senegal travel blog"  
 authors:  

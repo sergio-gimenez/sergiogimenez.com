@@ -2,7 +2,7 @@
 title: "Day 4: Getting Down to Work"
 date: 2026-03-23
 categories:
-  - "updates"
+  - "articles"
 tags:
   - "namibia travel blog"
 authors:

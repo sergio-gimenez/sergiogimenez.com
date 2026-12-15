@@ -2,7 +2,7 @@
 title: "Day 6: A Productive Day and Celebration at Lakhrar Beach"  
 date: 2025-01-24
 categories:  
-  - "updates"  
+  - "articles"  
 tags:  
   - "senegal travel blog"  
 authors:  

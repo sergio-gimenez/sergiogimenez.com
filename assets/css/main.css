@@ -127,6 +127,15 @@ main { min-height: 60vh; }
 .entry a.title { color: var(--ink); font-weight: 600; font-size: 1.02rem; line-height: 1.35; text-decoration: none; }
 .entry a.title:hover { color: var(--link); }
 .entry .summary { margin: 0; color: var(--muted); font-size: .9rem; }
+.entry[hidden] { display: none; }
+
+/* Kind filter on the Articles page */
+.filter { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.5rem; }
+.filter[hidden] { display: none; }
+.filter button { font-family: var(--mono); font-size: .8rem; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: var(--radius); padding: .3rem .75rem; cursor: pointer; }
+.filter button:hover { border-color: var(--orange); color: var(--ink); }
+.filter button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.filter .count { opacity: .7; }
 @media (prefers-reduced-motion: reduce) { .entry .visual img { transition: none; } .entry:hover .visual img { transform: none; } }
 
 /* Pares graphic: four traces in the T568B pair colours */
