@@ -26,7 +26,7 @@ layoutBackgroundHeaderSpace: false
 
 - [**Topological Forwarding for LEO Constellations: A Scope-Specific Routing Policy in a Recursive User-Plane Architecture**](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=o9sbhDUAAAAJ&cstart=20&sortby=pubdate&citation_for_view=o9sbhDUAAAAJ:-f6ydRqryjwC)  
   *S Gimenez, E Grasa, J Perelló, M Rizinski, M Mosahebfard, J Day, ...*  
-  Published in *Available at SSRN 7163182*.
+  Published in [*Computer Networks* 292, art. 112923](https://doi.org/10.1016/j.comnet.2026.112923).
 
 - [**Beyond 5G Architectural Constraints: Designing Scalable-by-Design User Planes for Mobile Networks via 6G-RUPA**](https://scholar.google.com/citations?view_op=view_citation&hl=en&user=o9sbhDUAAAAJ&cstart=20&sortby=pubdate&citation_for_view=o9sbhDUAAAAJ:hC7cP41nSMkC)  
   *S Giménez-Antón, E Grasa, J Day, M Rizinski, L Chitkushev, J Perelló*  
