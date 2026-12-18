@@ -1,4 +1,9 @@
-# Header: four sections plus the CV. Footer: the rest (brand/README.md, "Home and navigation").
+# Header: Now, four sections and the CV. Footer: the rest (brand/README.md, "Home and navigation").
+
+[[main]]
+name = "Now"
+pageRef = "now"
+weight = 5
 
 [[main]]
 name = "Articles"
@@ -24,11 +29,6 @@ weight = 40
 name = "CV"
 pageRef = "cv"
 weight = 50
-
-[[footer]]
-name = "Now"
-pageRef = "now"
-weight = 10
 
 [[footer]]
 name = "Research"
