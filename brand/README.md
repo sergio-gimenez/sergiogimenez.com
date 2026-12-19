@@ -127,7 +127,7 @@ flowchart TB
     nav["Header: sg▍ Sergio Giménez · Now · Articles · News · Projects · About · CV"]
     hero["Profile: photo · name · motto · email/github/bluesky/linkedin/mastodon"]
     feed["Log: one chronological feed<br/>consecutive days of one trip collapse into a series entry<br/>(e.g. Namibia 2026 · 10 days)"]
-    foot["Footer: Research · All posts · RSS"]
+    foot["Footer: Research · All posts · Buy me a coffee · RSS"]
     nav --> hero --> feed --> foot
 ```
 
