@@ -2,6 +2,8 @@
 title: "CV"
 description: "CV of Sergio Gimenez: software engineer for networks and infrastructure."
 layout: "cv"
+headline: "Software Engineer · Networks & Infrastructure"
+location: "Barcelona / Teruel, Spain"
 showDate: false
 showAuthor: false
 showDateOnlyInArticle: false

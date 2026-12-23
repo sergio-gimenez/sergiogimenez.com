@@ -42,8 +42,7 @@
     text-decoration: underline;
 }
 
-/* The CV keeps the Gergely Orosz résumé format: one narrow column, plain sans type, no bullet
-   markers, read as a white sheet on the page. Brand colour only on links. */
+/* CV on screen: one narrow column, with print overrides below. */
 .cv-shell {
     max-width: 48rem;
     margin: 0 auto;
@@ -51,7 +50,6 @@
 }
 
 .cv-page {
-    --cv-text: var(--ink);
     background: var(--surface);
     border: 1px solid var(--border-color);
     border-radius: var(--border-radius);
@@ -65,10 +63,6 @@
 
 .cv-job ul {
     list-style: disc;
-}
-
-[data-theme="dark"] .cv-page {
-    --cv-text: var(--ink);
 }
 
 /* Links: the text colour with a thin underline, on screen and on paper (The Tech Resume
@@ -121,6 +115,7 @@
 
 .cv-name {
     margin: 0;
+    text-wrap: wrap;
     font-size: clamp(2rem, 4vw, 2.8rem);
     font-weight: 800;
     line-height: 1.05;
@@ -270,7 +265,7 @@
 .cv-section > ul strong {
     display: block;
     margin-bottom: 0.15rem;
-    color: var(--cv-text);
+    color: var(--text-color);
     font-size: 0.9rem;
     line-height: 1.35;
 }
@@ -291,204 +286,263 @@
     }
 }
 
+.cv-print {
+    display: none;
+}
+
 @media print {
-    /* A4 with real margins and 10 pt text: two readable pages beat one crammed page
-       (The Tech Resume Inside Out, ch. 12). One accent colour on section names only. */
-    @page {
+    @page cv {
         size: A4;
-        margin: 13mm 16mm;
+        margin: 15mm 17mm 19mm;
+
+        @bottom-left {
+            content: "Sergio Giménez Antón";
+            font: 8.5pt "IBM Plex Mono", monospace;
+            color: #5e6670;
+        }
+
+        @bottom-right {
+            content: counter(page) " / " counter(pages);
+            font: 8.5pt "IBM Plex Mono", monospace;
+            color: #5e6670;
+        }
     }
 
-    html,
-    body {
-        background: #fff !important;
-        color: #1a1a1a !important;
-        font-size: 10pt !important;
-        line-height: 1.35 !important;
+    body:has(.cv-shell) .skip,
+    .cv-page .anchor {
+        display: none;
     }
 
-    body {
-        max-width: none !important;
-        margin: 0 !important;
-        padding: 0 !important;
-    }
-
-    .site-header,
-    .site-footer,
-    .skip,
-    .cv-actions {
-        display: none !important;
-    }
-
-    .cv-shell,
-    .cv-page {
+    .cv-shell {
+        page: cv;
         max-width: none;
-        width: 100%;
-        margin: 0;
         padding: 0;
-        background: none;
-        border: 0;
     }
 
+    /* Use the light palette even when printing from dark mode. */
     .cv-page {
-        --text-color: #1a1a1a;
-        --secondary-text-color: #555555;
-        --primary: #9E4E18;
-        --border-color: #cfcfcf;
+        --text-color: #1c232b;
+        --secondary-text-color: #5e6670;
+        --primary: #9e4e18;
+        --orange: #c8641e;
+        --border-color: #dadcd8;
+        color-scheme: light;
+        print-color-adjust: exact;
+        background: white;
+        color: var(--text-color);
+        border: 0;
+        padding: 0;
+        font-size: 10.5pt;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+
+    .cv-print {
+        display: inline;
     }
 
     .cv-page a {
-        text-decoration-color: currentColor;
+        text-decoration-color: #a4abb0;
+        text-decoration-thickness: 0.5pt;
+        text-underline-offset: 0.13em;
     }
 
     .cv-header {
-        padding-bottom: 8pt;
-        border-bottom-width: 1px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: baseline;
+        padding: 0;
+        border: 0;
     }
 
-    .cv-name {
-        font-size: 22pt;
-        line-height: 1.1;
+    .cv-page .cv-name {
+        font: 600 28pt/1.1 var(--mono);
+        letter-spacing: -0.04em;
     }
 
     .cv-title {
-        margin-top: 3pt;
-        font-size: 11pt;
+        margin-top: 4pt;
+        font-size: 13pt;
+        font-weight: 400;
+    }
+
+    .cv-mark {
+        grid-area: 1 / 2;
+        font: 600 26pt/1 var(--mono);
+        letter-spacing: -0.04em;
+    }
+
+    .cv-mark::after {
+        content: "";
+        display: inline-block;
+        width: 0.5em;
+        margin-left: 0.06em;
+        border-bottom: 0.11em solid var(--orange);
     }
 
     .cv-contact {
-        gap: 2pt 10pt;
-        margin-top: 5pt;
-        font-size: 9pt;
+        grid-column: 1 / -1;
+        gap: 3pt 0;
+        margin-top: 12pt;
+        font-size: 10pt;
+    }
+
+    .cv-contact li + li::before {
+        content: "·";
+        color: var(--primary);
+        margin: 0 8pt;
     }
 
     .cv-section {
-        margin-top: 9pt;
-        padding-top: 6pt;
-        border-top-width: 1px;
+        break-inside: avoid;
+        margin-top: 20pt;
+        padding: 0;
+        border: 0;
     }
 
-    .cv-header + .cv-section {
-        margin-top: 10pt;
-        padding-top: 0;
+    /* A longer work history can flow between pages, keeping each role together. */
+    .cv-section:has(> .cv-job) {
+        break-inside: auto;
     }
 
     .cv-section h2 {
+        display: flex;
+        align-items: center;
+        gap: 10pt;
+        margin-bottom: 9pt;
+        font: 600 10pt/1.2 var(--mono);
+        letter-spacing: 0.09em;
         break-after: avoid;
-        margin-bottom: 6pt;
-        font-size: 8.5pt;
-        letter-spacing: 0.06em;
+    }
+
+    .cv-section h2::after {
+        content: "";
+        flex: 1;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .cv-section > p {
+        margin: 0;
+        text-wrap: pretty;
     }
 
     .cv-header + .cv-section > p {
         max-width: none;
-        font-size: 10pt;
+        font-size: 11pt;
         line-height: 1.45;
     }
 
     .cv-section dl {
-        grid-template-columns: 7.5rem minmax(0, 1fr);
-        gap: 3pt 10pt;
+        grid-template-columns: 96pt 1fr;
+        gap: 6pt 12pt;
     }
 
-    .cv-section dt,
     .cv-section dd {
-        font-size: 10pt;
-        line-height: 1.4;
-    }
-
-    .cv-job h3,
-    .cv-section > h3 {
-        font-size: 10.5pt;
-        line-height: 1.3;
-    }
-
-    .cv-section > h3 {
-        white-space: nowrap;
-    }
-
-    .cv-job__org {
-        margin-top: 1pt;
-        font-size: 9.5pt;
-    }
-
-    .cv-job__date {
-        font-size: 9.5pt;
+        font: inherit;
     }
 
     .cv-job__header {
         gap: 10pt;
+        align-items: baseline;
         break-after: avoid;
     }
 
+    .cv-job h3 {
+        font-size: 12pt;
+        line-height: 1.25;
+    }
+
+    .cv-job__org {
+        margin-top: 1pt;
+        color: var(--secondary-text-color);
+        font-size: 10pt;
+    }
+
+    .cv-job__date {
+        font: 500 9.5pt/1.3 var(--mono);
+        color: var(--secondary-text-color);
+        white-space: normal;
+        max-width: 13em;
+    }
+
     .cv-job + .cv-job {
-        margin-top: 9pt;
+        margin-top: 14pt;
     }
 
     .cv-job ul {
-        margin: 4pt 0 0;
-        padding-left: 12pt;
+        margin: 5pt 0 0;
+        padding-left: 13pt;
+    }
+
+    .cv-job ul:has(> li:only-child) {
+        list-style: none;
+        padding: 0;
     }
 
     .cv-job li {
-        margin: 1.5pt 0;
-        font-size: 10pt;
-        line-height: 1.34;
+        margin: 0;
+        font: inherit;
+    }
+
+    .cv-job li::marker {
+        color: var(--orange);
+    }
+
+    .cv-job li + li {
+        margin-top: 7pt;
     }
 
     .cv-job ul + p {
-        font-size: 9.5pt;
+        margin-top: 7pt;
+        font-size: 10pt;
     }
 
-    /* Projects: name and description side by side. */
+    /* Align project names with the skill labels on the first page. */
     .cv-section:has(> h3) {
         display: grid;
-        grid-template-columns: max-content minmax(0, 1fr);
-        gap: 4pt 12pt;
+        grid-template-columns: 96pt 1fr auto;
         align-items: baseline;
+        gap: 8pt 12pt;
     }
 
-    .cv-section:has(> h3) > h2,
-    .cv-section:has(> h3) > p:last-child {
-        grid-column: 1 / -1;
+    .cv-section:has(> h3) > h2 {
+        grid-column: 1 / 3;
+        margin: 0;
+    }
+
+    /* The “More projects” link sits at the end of the section rule. */
+    .cv-section:has(> h3) > p + p:last-child {
+        grid-area: 1 / 3;
+        font-size: 9.5pt;
+        color: var(--primary);
+    }
+
+    .cv-section > h3 {
+        font-size: 10.5pt;
     }
 
     .cv-section > h3 + p {
-        margin-top: 0;
-        font-size: 10pt;
-        line-height: 1.38;
+        grid-column: 2 / -1;
+        margin: 0;
+        font: inherit;
     }
 
     .cv-section > p + h3 {
-        margin-top: 0;
+        margin: 0;
     }
 
-    /* Education and publications: title, then details in grey on the same line. */
     .cv-section > ul {
-        gap: 4pt;
-        font-size: 9.5pt;
-        line-height: 1.38;
-    }
-
-    .cv-section > ul strong {
-        display: inline;
-        margin-bottom: 0;
+        gap: 7pt;
         font-size: 10pt;
     }
 
-    .cv-section > ul strong::after {
-        content: " · ";
-        font-weight: normal;
+    .cv-section > ul strong {
+        margin: 0;
+        font-size: 10.5pt;
     }
 
-    .cv-section > ul + p {
-        font-size: 9.5pt;
-    }
-
-    li,
-    .cv-job,
-    .cv-section > h3,
-    .cv-section > h3 + p {
+    .cv-page li,
+    .cv-job {
         break-inside: avoid;
     }
 }

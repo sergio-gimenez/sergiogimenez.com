@@ -2,14 +2,21 @@
 <article class="cv-shell" data-pagefind-body>
   <div class="cv-page">
     <header class="cv-header">
-      <p class="cv-name">Sergio Giménez Antón</p>
-      <p class="cv-title">Software Engineer · Networks &amp; Infrastructure</p>
+      <h1 class="cv-name">{{ site.Params.author.name }}</h1>
+      <p class="cv-title">{{ .Params.headline }}</p>
+      <span class="cv-mark cv-print" aria-hidden="true" data-pagefind-ignore>sg</span>
       <ul class="cv-contact" aria-label="Contact links">
-        <li>Barcelona / Teruel, Spain</li>
-        <li><a href="mailto:hi@sergiogimenez.com">Email</a></li>
-        <li><a href="https://www.linkedin.com/in/sergio-gimenez-anton/">LinkedIn</a></li>
-        <li><a href="https://github.com/sergio-gimenez/">GitHub</a></li>
-        <li><a href="https://sergiogimenez.com">Website</a></li>
+        <li>{{ .Params.location }}</li>
+        {{- with site.Params.author.email }}
+        <li><a href="mailto:{{ . }}"><span class="no-print">Email</span><span class="cv-print">{{ . }}</span></a></li>
+        {{- end }}
+        {{- range site.Params.author.links }}
+          {{- with .linkedin }}<li><a href="{{ . }}">LinkedIn</a></li>{{ end }}
+        {{- end }}
+        {{- range site.Params.author.links }}
+          {{- with .github }}<li><a href="{{ . }}">GitHub</a></li>{{ end }}
+        {{- end }}
+        <li><a href="{{ site.BaseURL }}"><span class="no-print">Website</span><span class="cv-print">{{ (urls.Parse site.BaseURL).Host }}</span></a></li>
       </ul>
       <div class="cv-actions no-print" aria-label="CV actions">
         <button class="cv-action-button" type="button" onclick="window.print()">Generate PDF</button>
