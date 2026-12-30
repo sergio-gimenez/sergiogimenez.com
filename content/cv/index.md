@@ -31,7 +31,7 @@ layoutBackgroundHeaderSpace: false
 
 ## Profile
 
-Software and infrastructure engineer with 6+ years building APIs, Kubernetes services, and Linux networking software, and running the infrastructure underneath. Tech lead of ETSI OpenOP's Federation Manager and core developer of GÉANT's Containerlab-as-a-Service. I also make technology accessible to people with few resources or little technical expertise: community networks in Senegal and Namibia, an easy-to-use Linux desktop for refurbished laptops, and contributions to open-source software for computer refurbishers.
+Software and infrastructure engineer with 6+ years building APIs, Kubernetes services, and Linux networking software, and running the infrastructure underneath. Tech lead of [ETSI OpenOP](https://oop.etsi.org)'s Federation Manager (telco edge federation) and core developer of [GÉANT](https://www.geant.org)'s Containerlab-as-a-Service (network labs on Kubernetes). I also make technology accessible to people with few resources or little technical expertise: community networks in [Senegal](https://hahatay.network) and [Namibia](/series/namibia-travel-blog-2026/), an [easy-to-use Windows-like Linux desktop](https://github.com/aucoop/AUCOOP-Mint) for refurbished laptops, and contributions to [open-source software for computer refurbishers](https://github.com/eReuse). PhD candidate in 6G networking at UPC (thesis on [6G-RUPA](https://6grupa.com) in writing, defence expected Q3 2027).
 
 ## Core Skills
 
@@ -47,7 +47,7 @@ Networking
 ## Experience
 
 {{< job title="Software & Infrastructure Engineer, Network Systems" org="[i2CAT Foundation](https://i2cat.net) · Barcelona, Spain" date="2020 – Present" >}}
-- Built [GUPF](https://gupf.6grupa.com), a Linux 6.12 kernel user plane (120 patches, C and Go) driven over PFCP by unmodified free5GC and Open5GS cores: 7.0 Gb/s in software, 0 of 66.6 M datagrams lost across 160 handovers, with a reproducible Docker + KVM build and automated VM test harness.
+- Built [GUPF](https://gupf.6grupa.com), a Linux 6.12 kernel user plane for [6G-RUPA](https://6grupa.com) (120 patches, C and Go) driven over PFCP by unmodified free5GC and Open5GS cores: 7.0 Gb/s in software, 0 of 66.6 M datagrams lost across 160 handovers, with a reproducible Docker + KVM build and automated VM test harness.
 - Tech lead and main developer (82% of commits) of [ETSI OpenOP](https://oop.etsi.org)'s Federation Manager across 31 organizations: built the GSMA-standard API that lets operators run applications on each other's infrastructure (43 endpoints, 389 automated tests) and its deployment automation (Python, Ansible).
 - Core developer of GÉANT's Containerlab-as-a-Service: browser-based, multi-user network lab platform on Kubernetes and Clabernetes, rolling out to GÉANT's European member networks.
 - Built a Kubernetes monitoring and alerting platform (Prometheus, Alertmanager, Kafka, Helm) and added an AI agent (LangGraph) that investigates alerts and cites its evidence.
@@ -75,6 +75,14 @@ Networking
 
 ## Selected Projects
 
+### [LEOPath](https://github.com/Fundacio-i2CAT/LEOPath)
+
+Open-source Python simulator for LEO satellite routing ([live 3D visualizer](https://fundacio-i2cat.github.io/LEOPath/cesium/)) that I maintain and lead: 400+ commits, 23 GitHub stars, and a PyPI package.
+
+### [AgentBridge](https://agentbridge.sergiogimenez.com)
+
+Go tool for working on one project across several AI coding subscriptions. Open source; I built it and use it daily.
+
 ### [eReuse DeviceHub](https://github.com/eReuse)
 
 Contributor (67 commits) to eReuse's production device-reuse inventory: public device pages and environmental-impact tracking per device and batch.
@@ -83,20 +91,12 @@ Contributor (67 commits) to eReuse's production device-reuse inventory: public d
 
 Turns a fresh install of Linux Mint (based on Ubuntu) into a lightweight, Windows-like desktop for non-technical users on low-end refurbished hardware. Runs on 50+ laptops across [AUCOOP](https://aucoop.upc.edu)'s deployments.
 
-### [LEOPath](https://github.com/Fundacio-i2CAT/LEOPath)
-
-Open-source Python simulator for LEO satellite routing ([live 3D visualizer](https://fundacio-i2cat.github.io/LEOPath/cesium/)) that I maintain and lead: 400+ commits, 23 GitHub stars, and a PyPI package.
-
-### [AgentBridge](https://agentbridge.sergiogimenez.com)
-
-Built, and use daily, a Go tool to work on projects across several AI coding subscriptions.
-
 [More projects →](/projects/)
 
 ## Education & Research
 
 - **PhD Candidate, Computer Systems Networking and Telecommunications**
-  Universitat Politècnica de Catalunya · 2024 – 2027 expected (thesis writing) · visiting researcher at Boston University ([Fall 2025](/posts/2025/research-stay-at-bu/))\
+  Universitat Politècnica de Catalunya · 2024 – Q3 2027 expected (thesis in writing) · visiting researcher at Boston University ([Fall 2025](/posts/2025/research-stay-at-bu/))\
   Thesis: [6G-RUPA](https://6grupa.com), a recursive networking approach for 6G
 - **MSc, Advanced Telecommunication Technologies**
   Universitat Politècnica de Catalunya · 2020 – 2022
