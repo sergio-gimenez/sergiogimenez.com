@@ -313,6 +313,13 @@
         display: none;
     }
 
+    /* Anything outside the CV, such as elements added by browser extensions,
+       would land on its own blank page. */
+    html:has(.cv-shell) > :not(head, body),
+    body:has(.cv-shell) :not(.cv-shell, .cv-shell *, :has(.cv-shell)) {
+        display: none !important;
+    }
+
     .cv-shell {
         page: cv;
         max-width: none;
